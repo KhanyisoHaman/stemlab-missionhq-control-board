@@ -1,42 +1,48 @@
 # STEMLab Mission HQ Control Board
 
-A read-only Kanban view of five allowlisted Mission HQ workflow logs. The local board never starts a server or changes the Mission HQ source files.
+A read-only, searchable board for current STEMLab work and dated log history. Current task status comes from the shared Team Board and any explicit status recorded in role logs. Historical log entries are shown separately and never replace a current status.
 
 ## What it shows
 
-- Task cards grouped only when the logs share an explicit task ID.
-- Kanban lanes based only on clear Status labels. Unclear labels stay in Needs sorting.
-- Expandable cards with comments, source notes, and checklist subtasks recorded in the logs.
-- Search, role filters, source links, and file freshness timestamps.
-- STEMLab branding and a responsive layout for desktop and phone widths.
+- Current tasks grouped into Kanban lanes from recorded status.
+- Dated history from all Markdown files in Mission HQ `logs/` and `workflow/logs/`, and the monthly STEMLab Team logs.
+- Category colours, task search, role and category filters, and assignee/session filters.
+- Task and subtask detail modals, source notes, source links and file timestamps.
+- Completion percentages only when a source records one. The board does not infer progress.
+- A responsive layout, PWA install support, offline fallback and a refresh control.
 
-The source files are always read only:
+## Read-only sources
 
-- workflow/logs/PM_LOG.md
-- workflow/logs/FRONTEND_DEV_LOG.md
-- workflow/logs/BACKEND_DEV_LOG.md
-- workflow/logs/INTEGRATION_LOG.md
-- workflow/logs/QA_LOG.md
+The generator reads, but does not edit:
 
-## Open a local copy
+- Every `*.md` file under Mission HQ `logs/` and `workflow/logs/`.
+- Every monthly `*.md` file under `00_AI System/Team/Log/`.
+- `00_AI System/Team/BOARD.md` when supplied with `TeamBoardPath`.
+
+The current Board determines current status. Entries without an explicit current status appear in History. Email addresses, ClickUp references, phone numbers, 13-digit identity numbers and labelled secrets/codes are redacted. Personal enquiry rows are omitted.
+
+## Local preview
 
 Run in PowerShell:
 
-    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\local-control-board\Start-Control-Board.ps1 -MissionHQRoot "C:\path\to\Mission_HQ_Prototype"
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\local-control-board\Start-Control-Board.ps1 -MissionHQRoot "C:\path\to\Mission_HQ_Prototype" -TeamBoardPath "C:\path\to\STEMLab\00_AI System\Team\BOARD.md" -TeamLogDirectory "C:\path\to\STEMLab\00_AI System\Team\Log"
 
-The generated file opens from %LOCALAPPDATA%\STEMLab\MissionHQControlBoard\index.html. No network listener or Mission HQ port is used.
+The generated file opens from `%LOCALAPPDATA%\STEMLab\MissionHQControlBoard\index.html`. The generator copies the PWA manifest, service worker and app icons beside it. It starts no network listener and uses no Mission HQ service port. A `file://` preview cannot install a PWA; install support is available from the HTTPS GitHub Pages URL.
 
-## Refresh the public GitHub Pages board
+## Install the board
 
-The public site publishes docs\index.html from the codex/alpha-local-control-board branch:
+Open the public Pages URL in Chrome or Edge and use **Install app** when it appears in the board. On iPhone, open the Pages URL in Safari and choose **Share > Add to Home Screen**. The **Refresh board** control checks for a newer hosted board and reloads it. The service worker keeps the last opened board available offline.
+
+## Public GitHub Pages
+
+The public site publishes `docs/index.html` from branch `codex/alpha-local-control-board`:
 
 https://khanyisohaman.github.io/stemlab-missionhq-control-board/
 
-To regenerate the page from the current local Mission HQ checkout and publish an update:
+Generate a local Pages candidate with:
 
-    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\local-control-board\Start-Control-Board.ps1 -MissionHQRoot "C:\path\to\Mission_HQ_Prototype" -ForPages -NoOpen
-    git add .\docs\index.html
-    git commit -m "Refresh Mission HQ board"
-    git push origin codex/alpha-local-control-board
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\local-control-board\Start-Control-Board.ps1 -MissionHQRoot "C:\path\to\Mission_HQ_Prototype" -TeamBoardPath "C:\path\to\STEMLab\00_AI System\Team\BOARD.md" -TeamLogDirectory "C:\path\to\STEMLab\00_AI System\Team\Log" -ForPages -NoOpen
 
-The public page contains the task titles and notes found in the five allowlisted logs. It links back to the corresponding source files in Mission HQ. The Mission HQ repository remains private, so visitors without access to that repository cannot open those source links.
+Pages generation writes `docs/index.html`, `docs/work-items.md` and `docs/work-log.md`. Review the generated output before the first release. Four local weekday automations check at 10:00, 12:00, 15:00 and 16:30 SAST. After the initial PWA release is present on the remote branch, they publish only changed generated board snapshots. They stop when the worktree has unrelated changes, a privacy scan fails or the remote is unavailable.
+
+The source repositories remain private. The public board contains the redacted data snapshots needed to show tasks and dated history; original source links require access to the source repositories.

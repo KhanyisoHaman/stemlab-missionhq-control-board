@@ -4,93 +4,236 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#00345C">
+  <meta name="description" content="Searchable STEMLab work board with current status and dated log history.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/app-icon-v2-192.png">
   <title>Mission HQ · Team Board</title>
   <style>
-    :root{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#153449;background:#eaf5f2;font-synthesis:none;--navy:#00385d;--blue:#21bce3;--cream:#fffaf0;--ink:#1c2d37;--muted:#647782;--line:#d9e4df;--red:#ec1b36;--green:#84ba4b;--orange:#f29a27}
+    :root{font-family:"Segoe UI",Arial,sans-serif;color:#153449;background:#eaf5f2;font-synthesis:none;--navy:#00385d;--blue:#21bce3;--cream:#fffaf0;--ink:#1c2d37;--muted:#647782;--line:#d9e4df;--red:#ec1b36;--green:#84ba4b;--orange:#f29a27}
     *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% 0,#d2f1ec,transparent 50%),linear-gradient(140deg,#eaf5f2,#f9f6eb);color:var(--ink)}
     .shell{max-width:1500px;margin:auto;padding:30px clamp(16px,3vw,48px) 48px}.top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:22px}.brandRow{display:flex;align-items:center;gap:20px;margin-bottom:18px}.brand{display:block;width:min(180px,32vw);height:auto;object-fit:contain}.brandDivider{height:42px;border-left:3px solid var(--ink)}.brandName{font-size:clamp(17px,2vw,23px);font-weight:900;letter-spacing:.04em;color:var(--ink)}.brandName span{color:var(--red)}.eyebrow{color:var(--navy);font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.title{margin:7px 0 5px;color:var(--navy);font-size:clamp(28px,4vw,44px);line-height:1.02;letter-spacing:-.04em}.sub{margin:0;color:var(--muted);font-size:15px}.fresh{background:var(--cream);border:1px solid #e3e9e1;border-radius:16px;padding:12px 16px;color:var(--muted);font-size:12px;box-shadow:0 4px 14px #19485a0b}.fresh strong{display:block;color:var(--navy);font-size:14px;margin-bottom:2px}
-    .toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--cream);border:1px solid #e1e9e4;border-radius:18px;padding:14px;margin-bottom:18px;box-shadow:0 5px 18px #19485a0b}.search{flex:1 1 240px;min-width:190px}.search input,.toolbar select{width:100%;height:42px;border:1px solid #cddbd6;border-radius:11px;background:#fff;color:var(--ink);padding:0 13px;font:inherit}.toolbar select{width:auto;min-width:190px}.counts{color:var(--muted);font-size:13px;margin-left:auto}.button{height:40px;border:1px solid #cddbd6;border-radius:10px;background:white;color:var(--navy);padding:0 13px;font-weight:700;cursor:pointer}.button:hover{border-color:var(--blue);background:#f0fbfd}.button:focus-visible,.search input:focus-visible,.toolbar select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #21bce377;outline-offset:2px}
-    .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:13px;align-items:start;padding-bottom:8px}.lane{min-height:240px;background:#edf3efb8;border:1px solid #dce8e1;border-radius:16px;padding:11px}.laneHead{display:flex;justify-content:space-between;align-items:center;padding:5px 4px 11px}.laneHead h2{font-size:13px;letter-spacing:.02em;color:var(--navy);margin:0}.count{min-width:24px;height:24px;border-radius:20px;background:#fff;color:var(--navy);font-size:12px;font-weight:800;display:grid;place-items:center}.cards{display:grid;gap:10px}.card{background:var(--cream);border:1px solid #e0e8e2;border-radius:13px;box-shadow:0 3px 11px #234e5d0a;overflow:hidden}.card summary{list-style:none;cursor:pointer;padding:13px 13px 12px}.card summary::-webkit-details-marker{display:none}.card summary:after{content:"＋";float:right;color:var(--navy);font-size:18px;font-weight:500}.card[open] summary:after{content:"−"}.cardTitle{font-size:14px;font-weight:800;color:#193647;line-height:1.35;padding-right:20px}.meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}.tag{font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:30px;padding:5px 8px;background:#e4f6f8;color:#07506d}.tag.status{background:#fff1d9;color:#784500}.tag.status.done{background:#e8f4dc;color:#41661f}.tag.status.blocked{background:#ffe7e9;color:#a41026}.tag.status.review{background:#e8efff;color:#294d91}.cardBody{border-top:1px solid var(--line);padding:12px 13px 13px}.sectionTitle{font-size:11px;font-weight:900;letter-spacing:.1em;color:#54717d;text-transform:uppercase;margin:2px 0 8px}.entry{padding:0 0 13px;margin:0 0 13px;border-bottom:1px solid #e6ece8}.entry:last-child{padding:0;margin:0;border:0}.entryHeader{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;margin-bottom:8px}.entryHeader strong{font-size:12px;color:var(--navy)}.entryHeader a,.activity a{font-size:11px;font-weight:700;color:#0b6384;text-decoration:none}.entryHeader a:hover,.activity a:hover{text-decoration:underline}.stamp{font-size:10px;color:var(--muted);white-space:nowrap}.sourceStatus{font-size:11px;color:var(--muted);margin:0 0 7px}.notes{font-size:12px;line-height:1.5;color:#394e57;white-space:pre-wrap;overflow-wrap:anywhere}.notesLine{margin:0 0 6px}.subtasks{list-style:none;padding:0;margin:7px 0 0;display:grid;gap:6px}.subtasks li{font-size:12px;line-height:1.4;padding-left:21px;position:relative;color:#384d56}.subtasks li:before{content:"□";position:absolute;left:1px;top:-1px;color:#6a8790;font-size:15px}.subtasks li.checked:before{content:"✓";color:#5e9a31;font-weight:900}.empty{color:#83939a;font-size:12px;background:#ffffffa8;border:1px dashed #ccd9d3;border-radius:10px;padding:14px;text-align:center}.lower{display:grid;grid-template-columns:minmax(260px,1fr) minmax(320px,1.5fr);gap:14px;margin-top:18px}.panel{background:var(--cream);border:1px solid #e1e9e4;border-radius:16px;padding:16px;box-shadow:0 5px 18px #19485a0b}.panel h2{color:var(--navy);font-size:16px;margin:0 0 4px}.panel p{color:var(--muted);font-size:12px;margin:0 0 13px}.activity{display:grid;gap:9px}.activityItem{display:grid;grid-template-columns:1fr auto;gap:4px 12px;border-bottom:1px solid #e8ede9;padding:0 0 9px}.activityItem:last-child{border:0;padding-bottom:0}.activityTitle{font-size:12px;font-weight:700;color:#2b434e}.activityMeta{font-size:10px;color:var(--muted)}.feedGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.feedTile{background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px}.feedTile strong{display:block;color:var(--navy);font-size:12px;margin-bottom:5px}.feedTile span{display:block;color:var(--muted);font-size:11px;line-height:1.45}.foot{font-size:11px;color:#75868c;margin-top:14px}
-    @media(max-width:760px){.shell{padding:20px 14px 32px}.top{align-items:flex-start;flex-direction:column}.brandRow{gap:12px}.brand{width:142px}.brandDivider{height:34px}.fresh{width:100%}.toolbar{padding:10px}.toolbar select{flex:1 1 140px;min-width:0}.counts{width:100%;margin:0}.board{grid-template-columns:1fr}.lower{grid-template-columns:1fr}.feedGrid{grid-template-columns:1fr}.activityItem{grid-template-columns:1fr}.activityItem a{justify-self:start}}
+    .toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--cream);border:1px solid #e1e9e4;border-radius:18px;padding:14px;margin-bottom:18px;box-shadow:0 5px 18px #19485a0b}.search{flex:1 1 240px;min-width:190px}.search input,.toolbar select{width:100%;height:42px;border:1px solid #cddbd6;border-radius:11px;background:#fff;color:var(--ink);padding:0 13px;font:inherit}.toolbar select{width:auto;min-width:150px}.counts{color:var(--muted);font-size:13px;margin-left:auto}.button{height:40px;border:1px solid #cddbd6;border-radius:10px;background:white;color:var(--navy);padding:0 13px;font-weight:700;cursor:pointer}.button:hover{border-color:var(--blue);background:#f0fbfd}.button:focus-visible,.search input:focus-visible,.toolbar select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #21bce377;outline-offset:2px}
+    .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:13px;align-items:start;padding-bottom:8px}.lane{min-height:240px;background:#edf3efb8;border:1px solid #dce8e1;border-radius:16px;padding:11px}.laneHead{display:flex;justify-content:space-between;align-items:center;padding:5px 4px 11px}.laneHead h2{font-size:13px;letter-spacing:.02em;color:var(--navy);margin:0}.count{min-width:24px;height:24px;border-radius:20px;background:#fff;color:var(--navy);font-size:12px;font-weight:800;display:grid;place-items:center}.cards{display:grid;gap:10px}.card{background:var(--cream);border:1px solid #e0e8e2;border-radius:13px;box-shadow:0 3px 11px #234e5d0a;overflow:hidden}.cardOverview{display:block;width:100%;border:0;background:transparent;text-align:left;color:inherit;cursor:pointer;padding:13px 13px 10px}.cardOverview:hover{background:#fffdf7}.cardTitle{font-size:14px;font-weight:800;color:#193647;line-height:1.35}.meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:9px}.tag{font-size:10px;font-weight:800;letter-spacing:.04em;border-radius:30px;padding:5px 8px;background:#e4f6f8;color:#07506d}.tag.status{background:#fff1d9;color:#784500}.tag.status.done{background:#e8f4dc;color:#41661f}.tag.status.blocked{background:#ffe7e9;color:#a41026}.tag.status.review{background:#e8efff;color:#294d91}.tag.category{border:2px solid var(--ink);padding:3px 7px}.tag.category[data-category-color="orange"]{background:#F29021;color:#16130F}.tag.category[data-category-color="cyan"]{background:#31C1E6;color:#00345C}.tag.category[data-category-color="green"]{background:#8FC13C;color:#16130F}.tag.category[data-category-color="navy"]{background:#00345C;color:#FFF7E8}.tag.category[data-category-color="red"]{background:#E41D32;color:#FFF7E8}.tag.category[data-category-color="cream"]{background:#FFF7E8;color:#00345C}.tag.category[data-category-color="ink"]{background:#16130F;color:#FFF7E8;border-color:#F29021}.tag.category[data-category-color="cream-red"]{background:#FFF7E8;color:#00345C;border-color:#E41D32}.tag.category[data-category-color="navy-cyan"]{background:#00345C;color:#FFF7E8;border-color:#31C1E6}.tag.category[data-category-color="red-ink"]{background:#E41D32;color:#FFF7E8;border-color:#16130F}.tag.category[data-category-color="green-cyan"]{background:#8FC13C;color:#16130F;border-color:#31C1E6}.tag.category[data-category-color="orange-red"]{background:#F29021;color:#16130F;border-color:#E41D32}.tag.keyword{background:#eef1f2;color:#4e6470}.assignment{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin-top:9px;font-size:11px;color:#526b74}.assignment strong{color:var(--navy);font-weight:750}.assignment span{overflow-wrap:anywhere}.progressWrap{margin-top:10px}.progressLabel{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:var(--muted);margin-bottom:5px}.progressTrack{height:6px;border-radius:8px;background:#e4ebe7;overflow:hidden}.progressFill{height:100%;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:8px}.cardActions{display:flex;justify-content:flex-end;padding:0 8px 7px}.expandButton{border:1px solid #dce5e1;border-radius:8px;background:#fff;color:var(--navy);font-size:12px;font-weight:800;padding:5px 10px;cursor:pointer}.expandButton:hover{border-color:var(--blue)}.cardExpanded{border-top:1px solid var(--line);padding:12px 13px 13px}.entry{padding:0 0 13px;margin:0 0 13px;border-bottom:1px solid #e6ece8}.entry:last-child{padding:0;margin:0;border:0}.entryHeader{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;margin-bottom:8px}.entryHeader strong{font-size:12px;color:var(--navy)}.entryHeader a,.activity a,.modal a{font-size:11px;font-weight:700;color:#0b6384;text-decoration:none}.entryHeader a:hover,.activity a:hover,.modal a:hover{text-decoration:underline}.stamp{font-size:10px;color:var(--muted);white-space:nowrap}.sourceStatus{font-size:11px;color:var(--muted);margin:0 0 7px}.sectionTitle{font-size:11px;font-weight:900;letter-spacing:.1em;color:#54717d;text-transform:uppercase;margin:9px 0 7px}.notes{font-size:12px;line-height:1.5;color:#394e57;white-space:pre-wrap;overflow-wrap:anywhere}.notesLine{margin:0 0 6px}.subtasks{list-style:none;padding:0;margin:7px 0 0;display:grid;gap:6px}.subtaskButton{width:100%;border:1px solid #e0e9e4;border-radius:8px;text-align:left;padding:8px 9px;background:#fff;color:#384d56;font:inherit;font-size:12px;line-height:1.4;cursor:pointer}.subtaskButton:hover{border-color:var(--blue);background:#f7fdff}.subtaskButton.done{color:#41661f}.empty{color:#83939a;font-size:12px;background:#ffffffa8;border:1px dashed #ccd9d3;border-radius:10px;padding:14px;text-align:center}.showMoreButton{width:100%;border:1px solid #dce5e1;border-radius:9px;background:#fff;color:var(--navy);padding:9px 10px;font-weight:800;font-size:11px;cursor:pointer}.showMoreButton:hover{border-color:var(--blue);background:#f0fbfd}.lower{display:grid;grid-template-columns:minmax(260px,1fr) minmax(320px,1.5fr);gap:14px;margin-top:18px}.panel{background:var(--cream);border:1px solid #e1e9e4;border-radius:16px;padding:16px;box-shadow:0 5px 18px #19485a0b}.panel h2{color:var(--navy);font-size:16px;margin:0 0 4px}.panel p{color:var(--muted);font-size:12px;margin:0 0 13px}.activity{display:grid;gap:9px}.activityItem{display:grid;grid-template-columns:1fr auto;gap:4px 12px;border-bottom:1px solid #e8ede9;padding:0 0 9px}.activityItem:last-child{border:0;padding-bottom:0}.activityTitle{font-size:12px;font-weight:700;color:#2b434e}.activityMeta{font-size:10px;color:var(--muted)}.feedGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.feedTile{background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px}.feedTile strong{display:block;color:var(--navy);font-size:12px;margin-bottom:5px}.feedTile span{display:block;color:var(--muted);font-size:11px;line-height:1.45}.foot{font-size:11px;color:#75868c;margin-top:14px}
+    dialog{width:min(850px,calc(100vw - 28px));max-height:min(88vh,900px);padding:0;border:1px solid #d7e4de;border-radius:20px;background:var(--cream);color:var(--ink);box-shadow:0 24px 80px #102f3b45}dialog::backdrop{background:#0c2531a8;backdrop-filter:blur(3px)}.modalSurface{max-height:88vh;display:flex;flex-direction:column}.modalHeader{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:20px 22px 15px;border-bottom:1px solid var(--line)}.modalKicker{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#54717d;font-weight:900;margin:0 0 5px}.modalHeader h2{font-size:22px;line-height:1.2;color:var(--navy);margin:0}.modalClose{flex:0 0 auto;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--navy);font-size:22px;cursor:pointer}.modalContent{padding:18px 22px 24px;overflow:auto}.modalFooter{padding:12px 22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}.detailGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px}.detailField{background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px}.detailField label{display:block;font-size:10px;font-weight:900;color:#70838a;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}.detailField div{font-size:13px;color:#2d4752;overflow-wrap:anywhere}.modalEntry{padding:15px 0;border-top:1px solid var(--line)}.modalEntry:first-child{border-top:0;padding-top:0}.modalEntryTitle{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.modalEntryTitle h3{font-size:14px;color:var(--navy);margin:0 0 5px}.modalEntry .notes{font-size:13px}.modalSubtask{display:block;width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:left;padding:11px 12px;margin:7px 0;color:#304a54;cursor:pointer}.modalSubtask:hover{border-color:var(--blue)}.modalSubtask strong{display:block;font-size:12px;color:var(--navy);margin-bottom:4px}.modalSubtask span{font-size:11px;color:var(--muted)}.subtaskDetail{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px;line-height:1.55;white-space:pre-wrap}.backButton{display:none}.backButton.visible{display:inline-flex}
+    @media(max-width:760px){.shell{padding:20px 14px 32px}.top{align-items:flex-start;flex-direction:column}.brandRow{gap:12px}.brand{width:142px}.brandDivider{height:34px}.fresh{width:100%}.toolbar{padding:10px}.toolbar select{flex:1 1 130px;min-width:0}.counts{width:100%;margin:0}.board{grid-template-columns:1fr}.lower{grid-template-columns:1fr}.feedGrid{grid-template-columns:1fr}.activityItem{grid-template-columns:1fr}.activityItem a{justify-self:start}.modalHeader{padding:16px}.modalContent{padding:14px 16px 20px}.modalFooter{padding:11px 16px}.detailGrid{grid-template-columns:1fr}.modalHeader h2{font-size:19px}}
   </style>
 </head>
 <body>
   <main class="shell">
     <header class="top">
-      <div><div class="brandRow"><img class="brand" src="data:image/png;base64,/*LOGO_DATA*/" alt="STEMLab logo"><span class="brandDivider" aria-hidden="true"></span><div class="brandName">MISSION <span>HQ</span></div></div><div class="eyebrow">STEMLab · Mission HQ</div><h1 class="title">Team control board</h1><p class="sub">A read-only Kanban view of the shared workflow logs.</p></div>
-      <div class="fresh"><strong id="generatedAt">Preparing board…</strong>Built from the allowlisted files below. Source notes are not changed.</div>
+      <div><div class="brandRow"><img class="brand" src="data:image/png;base64,/*LOGO_DATA*/" alt="STEMLab logo"><span class="brandDivider" aria-hidden="true"></span><div class="brandName">MISSION <span>HQ</span></div></div><div class="eyebrow">STEMLab · Mission HQ</div><h1 class="title">Team control board</h1><p class="sub">A read-only shared view of work, owners and progress. Details open in a focused view.</p></div>
+      <div class="fresh"><strong id="generatedAt">Preparing board…</strong><span id="buildNote">Built from the allowlisted files below. Source notes are not changed.</span></div>
     </header>
     <section class="toolbar" aria-label="Board filters">
-      <label class="search"><input id="search" type="search" placeholder="Find a task, comment or subtask…" aria-label="Search tasks and details"></label>
+      <label class="search"><input id="search" type="search" placeholder="Find a task, comment, owner or subtask…" aria-label="Search tasks and details"></label>
       <select id="roleFilter" aria-label="Filter by role"><option value="">All roles</option></select>
+      <select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option></select>
+      <select id="assigneeFilter" aria-label="Filter by assignee or session"><option value="">All assignments</option></select>
       <button class="button" id="expandAll" type="button">Expand all</button>
       <button class="button" id="collapseAll" type="button">Collapse all</button>
+      <button class="button" id="refreshData" type="button" aria-label="Refresh board data">Refresh board</button>
+      <button class="button" id="installApp" type="button" hidden>Install app</button>
       <span class="counts" id="counts"></span>
     </section>
     <section class="board" id="board" aria-label="Kanban task lanes"></section>
     <section class="lower">
       <article class="panel"><h2>Recent log activity</h2><p>Sorted by the files’ last-updated times; each entry links to its source.</p><div class="activity" id="activity"></div></article>
-      <article class="panel"><h2>Source files and freshness</h2><p>Freshness refers to the file timestamp on this computer, not a claim that every note is current.</p><div class="feedGrid" id="sources"></div><div class="foot">Status lanes use only explicit “Status:” labels. Items without a clear label stay in “Needs sorting.”</div></article>
+      <article class="panel"><h2>Source files and freshness</h2><p>Freshness refers to the file timestamp on this computer, not a claim that every note is current.</p><div class="feedGrid" id="sources"></div><div class="foot">Status and completion are shown only when recorded. Items without a clear status stay in “Needs sorting.”</div></article>
     </section>
   </main>
+  <dialog id="detailDialog" aria-labelledby="modalTitle">
+    <article class="modalSurface">
+      <header class="modalHeader"><div><p class="modalKicker" id="modalKicker"></p><h2 id="modalTitle"></h2></div><button class="modalClose" id="modalClose" type="button" aria-label="Close details">×</button></header>
+      <div class="modalContent" id="modalContent"></div>
+      <footer class="modalFooter"><button class="button backButton" id="modalBack" type="button">← Back to task</button><span class="sourceStatus">Close with Escape</span></footer>
+    </article>
+  </dialog>
   <script>
     const DATA = /*BOARD_DATA*/{};
-    const LANES = ["To do","In progress","Review","Done","Blocked","Needs sorting"];
+    const LANES = ["To do","In progress","Review","Waiting","Done","Blocked","Needs sorting","History"];
+    const CATEGORY_COLORS = {
+      "Education and camps":"orange",
+      "Learner, trainer and admin experience":"cyan",
+      "Platform and data":"green",
+      "Integration and reliability":"navy",
+      "QA and release":"red",
+      "Platform operations":"cream-red",
+      "Brand and design":"ink",
+      "Product and curriculum":"green-cyan",
+      "Operations":"cream",
+      "STEMLab Ops":"navy-cyan",
+      "STEM Club":"red-ink",
+      "Holiday Camps":"orange-red",
+      "Mission HQ":"cyan",
+      "Schools":"green-cyan",
+      "CAD4ALL":"cream-red",
+      "Brand":"red",
+      "Platforms":"navy",
+      "Growth":"orange",
+      "Experiments":"green"
+    };
     const $ = (id) => document.getElementById(id);
+    let activeCard = null;
     const safe = (value) => String(value ?? "");
-    const link = (uri, text) => { const a=document.createElement("a");a.href=uri;a.textContent=text;a.title="Open the original Markdown source";return a; };
+    const link = (uri, text) => { const a=document.createElement("a");a.href=uri;a.textContent=text;a.title="Open the original Markdown source";a.target="_blank";a.rel="noopener noreferrer";return a; };
     function make(tag, cls, text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
-    function render(){
-      $("generatedAt").textContent=`Board refreshed ${DATA.GeneratedAt} · ${DATA.SourceBranch} @ ${DATA.SourceCommit}`;
+    function valueOr(value, fallback){const t=safe(value).trim();return t||fallback;}
+    function getTags(card){return Array.isArray(card.Tags)?card.Tags.filter(Boolean):[];}
+    function categoryTag(category){const tag=make("span","tag category",category);tag.dataset.categoryColor=CATEGORY_COLORS[category]||"navy";return tag;}
+    function getProgress(card){const n=Number(card.PercentComplete);return Number.isFinite(n)&&card.PercentComplete!==null&&card.PercentComplete!==""?Math.max(0,Math.min(100,n)):null;}
+    function cardSearchText(card){return [card.Title,card.Id,card.Category,card.Assignee,card.Session,card.WaitingOn,card.Lane,card.SourceStatus,...getTags(card),...card.Entries.flatMap(e=>[e.Role,e.SourcePath,...e.Notes,...e.Subtasks.map(s=>s.Text)])].join(" ").toLowerCase();}
+    function initFilters(){
       const roles=[...new Set(DATA.Cards.flatMap(c=>c.Entries.map(e=>e.Role)))].sort();
-      roles.forEach(role=>{const o=document.createElement("option");o.value=role;o.textContent=role;$("roleFilter").append(o);});
-      const query=$("search").value.trim().toLowerCase(), role=$("roleFilter").value;
+      const categories=[...new Set(DATA.Cards.map(c=>valueOr(c.Category,"Needs category")))].sort();
+      const assignments=[...new Set(DATA.Cards.flatMap(c=>[valueOr(c.Assignee,"Unassigned"),valueOr(c.Session,"Session not recorded")]))].filter(v=>v!=="Unassigned"&&v!=="Session not recorded").sort();
+      roles.forEach(v=>$("roleFilter").append(new Option(v,v)));
+      categories.forEach(v=>$("categoryFilter").append(new Option(v,v)));
+      assignments.forEach(v=>$("assigneeFilter").append(new Option(v,v)));
+    }
+    function render(){
+      $("generatedAt").textContent="Board refreshed "+safe(DATA.GeneratedAt)+" · "+safe(DATA.SourceBranch)+" @ "+safe(DATA.SourceCommit);
+      const query=$("search").value.trim().toLowerCase(), role=$("roleFilter").value, category=$("categoryFilter").value, assignment=$("assigneeFilter").value;
       const cards=DATA.Cards.filter(card=>{
-        const text=[card.Title,card.Id,card.SourceStatus,...card.Entries.flatMap(e=>[e.Role,e.SourcePath,...e.Notes,...e.Subtasks.map(s=>s.Text)])].join(" ").toLowerCase();
-        return (!query||text.includes(query))&&(!role||card.Entries.some(e=>e.Role===role));
+        const matchesAssignment=!assignment||card.Assignee===assignment||card.Session===assignment;
+        return (!query||cardSearchText(card).includes(query))&&(!role||card.Entries.some(e=>e.Role===role))&&(!category||valueOr(card.Category,"Needs category")===category)&&matchesAssignment;
       });
       const board=$("board");board.replaceChildren();
       LANES.forEach(lane=>{
         const laneCards=cards.filter(c=>c.Lane===lane), col=make("section","lane"), head=make("div","laneHead"), title=make("h2","",lane), count=make("span","count",String(laneCards.length)), stack=make("div","cards");
         head.append(title,count);col.append(head,stack);
         if(!laneCards.length)stack.append(make("div","empty","No cards in this lane."));
-        laneCards.forEach(card=>stack.append(renderCard(card)));
+        else {
+          let showAllDone=lane!=="Done"||laneCards.length<=12;
+          let showAllHistory=lane!=="History"||laneCards.length<=12||$("search").value.trim()!=="";
+          const renderLaneCards=()=>{
+            stack.replaceChildren();
+            const visible=lane==="Done"&&!showAllDone?laneCards.slice(0,12):(lane==="History"&&!showAllHistory?laneCards.slice(0,12):laneCards);
+            visible.forEach(card=>stack.append(renderCard(card)));
+            if((lane==="Done"&&laneCards.length>12)||(lane==="History"&&laneCards.length>12)){
+              const isHistory=lane==="History", showAll=isHistory?showAllHistory:showAllDone;
+              const more=make("button","showMoreButton",showAll?(isHistory?"Show fewer history entries":"Show fewer completed tasks"):(isHistory?"Show all "+laneCards.length+" history entries":"Show all "+laneCards.length+" completed tasks"));
+              more.type="button";more.setAttribute("aria-expanded",String(showAll));
+              more.addEventListener("click",()=>{if(isHistory)showAllHistory=!showAllHistory;else showAllDone=!showAllDone;renderLaneCards();});
+              stack.append(more);
+            }
+          };
+          renderLaneCards();
+        }
         board.append(col);
       });
-      $("counts").textContent=`${cards.length} cards · ${DATA.Sources.length} source files`;
+      const currentCount=cards.filter(card=>card.Lane!=="History").length, historyCount=cards.length-currentCount;
+      $("counts").textContent=currentCount+" current items · "+historyCount+" history entries · "+DATA.Sources.length+" sources";
       renderSources();
     }
     function renderCard(card){
-      const details=make("details","card"),summary=document.createElement("summary"),title=make("div","cardTitle",card.Title),meta=make("div","meta"),laneClass=card.Lane.toLowerCase().replace(/[^a-z]+/g,"-");
-      summary.append(title);meta.append(make("span","tag",card.Entries.length>1?`${card.Entries.length} log entries`:card.Entries[0].Role));
-      if(card.Id)meta.append(make("span","tag",card.Id));meta.append(make("span",`tag status ${laneClass}`,card.SourceStatus||card.Lane));summary.append(meta);details.append(summary);
-      const body=make("div","cardBody");
+      const article=make("article","card"), overview=make("button","cardOverview"), title=make("div","cardTitle",card.Title), meta=make("div","meta"), category=valueOr(card.Category,"Needs category"), laneClass=safe(card.Lane).toLowerCase().replace(/[^a-z]+/g,"-");
+      overview.type="button";overview.setAttribute("aria-haspopup","dialog");overview.setAttribute("aria-label","Open details for "+safe(card.Title));
+      overview.append(title);
+      meta.append(categoryTag(category));
+      getTags(card).forEach(tag=>meta.append(make("span","tag keyword",tag)));
+      meta.append(make("span","tag status "+laneClass,valueOr(card.SourceStatus,card.Lane)));
+      overview.append(meta);
+      const owner=make("div","assignment");
+      owner.append(make("strong","","Assignee"),make("span","",valueOr(card.Assignee,"Unassigned")));
+      owner.append(make("strong","","Session"),make("span","",valueOr(card.Session,"Not recorded")));
+      overview.append(owner);
+      const progress=getProgress(card), wrap=make("div","progressWrap"), label=make("div","progressLabel");
+      label.append(make("span","","Completion"),make("span","",progress===null?"Not recorded":progress+"%"));
+      const track=make("div","progressTrack"),fill=make("div","progressFill");fill.style.width=(progress===null?0:progress)+"%";if(progress===null)fill.style.background="#bdcbc5";
+      if(progress!==null){track.setAttribute("role","progressbar");track.setAttribute("aria-valuemin","0");track.setAttribute("aria-valuemax","100");track.setAttribute("aria-valuenow",String(progress));track.setAttribute("aria-label","Completion "+progress+" percent");}
+      track.append(fill);wrap.append(label,track);overview.append(wrap);
+      overview.addEventListener("click",()=>openCardModal(card));
+      const actions=make("div","cardActions"), expand=make("button","expandButton"), body=make("div","cardExpanded");
+      expand.type="button";expand.textContent="＋ Expand";expand.setAttribute("aria-expanded","false");
+      body.hidden=true;body.id="card-"+safe(card.Key).replace(/[^a-zA-Z0-9_-]/g,"-");
+      expand.setAttribute("aria-controls",body.id);
+      expand.addEventListener("click",()=>{body.hidden=!body.hidden;expand.setAttribute("aria-expanded",String(!body.hidden));expand.textContent=body.hidden?"＋ Expand":"− Collapse";});
+      actions.append(expand);article.append(overview,actions,body);
+      card.Entries.forEach(entry=>body.append(renderEntry(card,entry)));
+      body.addEventListener("click",event=>{if(event.target.closest("a")||event.target.closest(".subtaskButton"))return;openCardModal(card);});
+      return article;
+    }
+    function renderEntry(card,entry){
+      const item=make("section","entry"), h=make("div","entryHeader"), who=make("strong","",safe(entry.Role)+" · "+safe(entry.EntryDate)), source=link(entry.SourceUri,"Source · line "+entry.Line);
+      h.append(who,source);item.append(h);
+      item.append(make("p","sourceStatus","File updated "+safe(entry.FileUpdated)+" · "+safe(entry.EntryDateKind)));
+      if(entry.SourceStatus)item.append(make("p","sourceStatus","Status from source: "+entry.SourceStatus));
+      if(entry.Notes.length){item.append(make("div","sectionTitle","Comments and source notes"));const notes=make("div","notes");entry.Notes.forEach(line=>notes.append(make("p","notesLine",line)));item.append(notes);}
+      item.append(make("div","sectionTitle","Subtasks from source"));
+      if(entry.Subtasks.length){const ul=make("div","subtasks");entry.Subtasks.forEach(sub=>{const b=make("button","subtaskButton"+(sub.Complete?" done":""), (sub.Complete?"✓  ":"□  ")+sub.Text);b.type="button";b.addEventListener("click",()=>openSubtaskModal(card,entry,sub));ul.append(b);});item.append(ul);}
+      else {item.append(make("p","sourceStatus","No checklist subtasks are recorded in this log entry."));}
+      return item;
+    }
+    function addField(grid,label,value){const box=make("div","detailField"),name=make("label","",label),text=make("div","",value);box.append(name,text);grid.append(box);}
+    function openCardModal(card){
+      $("modalKicker").textContent=valueOr(card.Category,"Needs category")+" · "+valueOr(card.Lane,"Needs sorting");
+      $("modalTitle").textContent=card.Title;
+      $("modalBack").classList.remove("visible");
+      const content=$("modalContent");content.replaceChildren();
+      const grid=make("div","detailGrid");
+      addField(grid,"Task ID",valueOr(card.Id,"Not recorded"));
+      addField(grid,"Category and tags",[valueOr(card.Category,"Needs category"),...getTags(card)].join(" · "));
+      addField(grid,"Assigned employee",valueOr(card.Assignee,"Unassigned"));
+      addField(grid,"Session",valueOr(card.Session,"Not recorded"));
+      addField(grid,"Status",valueOr(card.SourceStatus,card.Lane));
+      const progress=getProgress(card);addField(grid,"Completion",progress===null?"Not recorded":progress+"%");
+      if(card.Description)addField(grid,"Scope",card.Description);if(card.WaitingOn)addField(grid,"Waiting on",card.WaitingOn);
+      content.append(grid);
       card.Entries.forEach(entry=>{
-        const item=make("section","entry"), h=make("div","entryHeader"), who=make("strong","",`${entry.Role} · ${entry.EntryDate}`), source=link(entry.SourceUri,`Source · line ${entry.Line}`);
-        h.append(who,source);item.append(h);
-        const fresh=make("p","sourceStatus",`File updated ${entry.FileUpdated} · ${entry.EntryDateKind}`);item.append(fresh);
-        if(entry.SourceStatus)item.append(make("p","sourceStatus",`Status from source: ${entry.SourceStatus}`));
-        if(entry.Notes.length){item.append(make("div","sectionTitle","Comments and source notes"));const notes=make("div","notes");entry.Notes.forEach(line=>notes.append(make("p","notesLine",line)));item.append(notes);}
-        item.append(make("div","sectionTitle","Subtasks from source"));
-        if(entry.Subtasks.length){const ul=make("ul","subtasks");entry.Subtasks.forEach(sub=>ul.append(make("li",sub.Complete?"checked":"",sub.Text)));item.append(ul);}
-        else {item.append(make("p","sourceStatus","No checklist subtasks are recorded in this log entry."));}
-        body.append(item);
+        const section=make("section","modalEntry"), head=make("div","modalEntryTitle"),group=make("div",""),h=make("h3","",safe(entry.Role)+" · "+safe(entry.EntryDate));
+        group.append(h,make("p","sourceStatus","File updated "+safe(entry.FileUpdated)+" · "+safe(entry.EntryDateKind)));
+        const source=link(entry.SourceUri,"Open source · line "+entry.Line);head.append(group,source);section.append(head);
+        if(entry.Notes.length){section.append(make("div","sectionTitle","Comments and source notes"));const notes=make("div","notes");entry.Notes.forEach(line=>notes.append(make("p","notesLine",line)));section.append(notes);}
+        section.append(make("div","sectionTitle","Subtasks from source"));
+        if(entry.Subtasks.length){entry.Subtasks.forEach(sub=>{const b=make("button","modalSubtask");b.type="button";b.append(make("strong","",(sub.Complete?"✓  ":"□  ")+sub.Text),make("span","",sub.Complete?"Completed in source":"Open the subtask details"));b.addEventListener("click",()=>openSubtaskModal(card,entry,sub));section.append(b);});}
+        else section.append(make("p","sourceStatus","No checklist subtasks are recorded in this log entry."));
+        content.append(section);
       });
-      details.append(body);return details;
+      if(!$("detailDialog").open)$("detailDialog").showModal();
+    }
+    function openSubtaskModal(card,entry,sub){
+      $("modalKicker").textContent="Subtask · "+safe(entry.Role)+" · "+valueOr(card.Lane,"Needs sorting");
+      $("modalTitle").textContent=sub.Text;
+      $("modalBack").classList.add("visible");
+      const content=$("modalContent");content.replaceChildren();
+      const grid=make("div","detailGrid");
+      addField(grid,"Parent task",card.Title);
+      addField(grid,"Assigned employee",valueOr(card.Assignee,"Unassigned"));
+      addField(grid,"Session",valueOr(card.Session,"Not recorded"));
+      addField(grid,"Subtask status",sub.Complete?"Completed in source":"No completion marker in source");
+      addField(grid,"Task completion",getProgress(card)===null?"Not recorded":getProgress(card)+"%");
+      content.append(grid);
+      const detail=make("div","subtaskDetail",sub.Text);content.append(detail);
+      const note=make("p","sourceStatus","This subtask is shown from the original task log. Its source status is not edited here.");
+      content.append(note,link(entry.SourceUri,"Open source · line "+entry.Line));
     }
     function renderSources(){
       const activity=$("activity"), sourceBox=$("sources");activity.replaceChildren();sourceBox.replaceChildren();
       const sorted=[...DATA.Sources].sort((a,b)=>b.FileUpdatedTicks-a.FileUpdatedTicks);
-      sorted.forEach(src=>{
-        const item=make("div","activityItem"), title=make("div","activityTitle",`${src.Role} log refreshed`), date=make("div","activityMeta",`${src.FileUpdated} · ${src.EntryCount} sections`), a=link(src.SourceUri,"Open source");item.append(title,a,date);activity.append(item);
-        const tile=make("div","feedTile"), name=make("strong","",src.Role), path=make("span","",src.SourcePath), stamp=make("span","",`Updated ${src.FileUpdated}`), open=link(src.SourceUri,"Open source");tile.append(name,path,stamp,open);sourceBox.append(tile);
+      sorted.slice(0,12).forEach(src=>{
+        const item=make("div","activityItem"), title=make("div","activityTitle",safe(src.Role)+" log refreshed"), date=make("div","activityMeta",safe(src.FileUpdated)+" · "+src.EntryCount+" sections"), a=link(src.SourceUri,"Open source");
+        item.append(title,a,date);activity.append(item);
+        const tile=make("div","feedTile"), name=make("strong","",src.Role), path=make("span","",src.SourcePath), stamp=make("span","", "Updated "+src.FileUpdated), open=link(src.SourceUri,"Open source");
+        tile.append(name,path,stamp,open);sourceBox.append(tile);
       });
       if(!sorted.length){activity.append(make("div","empty","No allowlisted sources were found."));sourceBox.append(make("div","empty","Check that the approved workflow logs exist."));}
     }
-    $("search").addEventListener("input",render);$("roleFilter").addEventListener("change",render);
-    $("expandAll").addEventListener("click",()=>document.querySelectorAll(".card").forEach(c=>c.open=true));
-    $("collapseAll").addEventListener("click",()=>document.querySelectorAll(".card").forEach(c=>c.open=false));
-    render();
+    $("search").addEventListener("input",render);$("roleFilter").addEventListener("change",render);$("categoryFilter").addEventListener("change",render);$("assigneeFilter").addEventListener("change",render);
+    $("expandAll").addEventListener("click",()=>document.querySelectorAll(".cardExpanded").forEach(el=>{el.hidden=false;const b=el.previousElementSibling.querySelector(".expandButton");if(b){b.textContent="− Collapse";b.setAttribute("aria-expanded","true");}}));
+    $("collapseAll").addEventListener("click",()=>document.querySelectorAll(".cardExpanded").forEach(el=>{el.hidden=true;const b=el.previousElementSibling.querySelector(".expandButton");if(b){b.textContent="＋ Expand";b.setAttribute("aria-expanded","false");}}));
+    $("modalClose").addEventListener("click",()=>$("detailDialog").close());
+    $("modalBack").addEventListener("click",()=>{if(activeCard)openCardModal(activeCard);});
+    $("detailDialog").addEventListener("click",event=>{if(event.target===$("detailDialog"))$("detailDialog").close();});
+    $("refreshData").addEventListener("click",async()=>{if("serviceWorker" in navigator&&location.protocol!=="file:"){try{const registration=await navigator.serviceWorker.getRegistration();if(registration)await registration.update();}catch(error){console.warn("Board update check failed",error);}}location.reload();});
+    let installPrompt=null;
+    window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();installPrompt=event;$("installApp").hidden=false;});
+    $("installApp").addEventListener("click",async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$("installApp").hidden=true;});
+    window.addEventListener("appinstalled",()=>{$("installApp").hidden=true;});
+    if("serviceWorker" in navigator&&location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js",{scope:"./"}).then(registration=>registration.update()).catch(error=>console.warn("Offline board support unavailable",error)));}
+    initFilters();render();
   </script>
 </body>
 </html>
