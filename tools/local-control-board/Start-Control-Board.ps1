@@ -1,7 +1,8 @@
 param(
     [switch]$NoOpen,
     [string]$OutputPath,
-    [string]$MissionHQRoot
+    [string]$MissionHQRoot,
+    [switch]$ForPages
 )
 
 $ErrorActionPreference = 'Stop'
@@ -86,12 +87,13 @@ function Get-SectionRecords($Source, [string]$FullPath) {
         $headingDate = ''
         if ($title -match '\b(20\d{2}-\d{2}-\d{2})\b') { $headingDate = $Matches[1] }
         $sourceDate = if ($headingDate) { [datetime]::ParseExact($headingDate, 'yyyy-MM-dd', $null).ToString('yyyy-MM-dd HH:mm') } else { $file.LastWriteTime.ToString('yyyy-MM-dd HH:mm') }
+        $sourceUri = if ($ForPages) { "$sourceRepositoryUrl/blob/$sourceBranch/$($Source.Path)#L$startLine" } else { $fileUri }
         $records.Add(@{
             Id = $id
             Title = (ConvertTo-SafeText ($title -replace '^#{2,4}\s+', ''))
             Role = $Source.Role
             SourcePath = $Source.Path
-            SourceUri = $fileUri
+            SourceUri = $sourceUri
             Line = $startLine
             FileUpdated = $file.LastWriteTime.ToString('yyyy-MM-dd HH:mm')
             FileUpdatedTicks = $file.LastWriteTimeUtc.Ticks
@@ -124,6 +126,14 @@ $sourceBranch = (& git -C $repoRoot branch --show-current 2>$null | Select-Objec
 $sourceCommit = (& git -C $repoRoot rev-parse --short HEAD 2>$null | Select-Object -First 1)
 if (-not $sourceBranch) { $sourceBranch = 'unknown branch' }
 if (-not $sourceCommit) { $sourceCommit = 'unknown revision' }
+$sourceRepositoryUrl = (& git -C $repoRoot remote get-url origin 2>$null | Select-Object -First 1)
+if ($sourceRepositoryUrl -match '^git@github\.com:(.+)$') {
+    $sourceRepositoryUrl = "https://github.com/$($Matches[1])"
+}
+$sourceRepositoryUrl = $sourceRepositoryUrl -replace '\.git$', ''
+if ($ForPages -and $sourceRepositoryUrl -notmatch '^https://github\.com/[^/]+/[^/]+$') {
+    throw 'Pages output requires a GitHub HTTPS origin for the Mission HQ source repository.'
+}
 foreach ($source in $sources) {
     $fullPath = [System.IO.Path]::GetFullPath((Join-Path $repoRoot $source.Path))
     if (-not $fullPath.StartsWith($repoRoot, [System.StringComparison]::OrdinalIgnoreCase)) {
@@ -136,7 +146,7 @@ foreach ($source in $sources) {
     $activity.Add(@{
         Role = $source.Role
         SourcePath = $source.Path
-        SourceUri = ([System.Uri]$fullPath).AbsoluteUri
+        SourceUri = if ($ForPages) { "$sourceRepositoryUrl/blob/$sourceBranch/$($source.Path)" } else { ([System.Uri]$fullPath).AbsoluteUri }
         FileUpdated = $file.LastWriteTime.ToString('yyyy-MM-dd HH:mm')
         FileUpdatedTicks = $file.LastWriteTimeUtc.Ticks
         EntryCount = $items.Count
@@ -145,33 +155,33 @@ foreach ($source in $sources) {
 
 # Merge records only when the source explicitly supplies a shared task ID.
 $cards = [System.Collections.Generic.List[object]]::new()
-$groups = @($records | Where-Object { $_.Id } | Group-Object Id)
+$groups = @($records.ToArray() | Where-Object { $_['Id'] } | Group-Object { $_['Id'] })
 foreach ($group in $groups) {
     $groupItems = @($group.Group)
-    $lanes = @($groupItems.Lane | Select-Object -Unique)
+    $lanes = @($groupItems | ForEach-Object { $_['Lane'] } | Select-Object -Unique)
     $lane = if ($lanes.Count -eq 1) { $lanes[0] } else { 'Needs sorting' }
-    $statuses = @($groupItems.SourceStatus | Where-Object { $_ } | Select-Object -Unique)
+    $statuses = @($groupItems | ForEach-Object { $_['SourceStatus'] } | Where-Object { $_ } | Select-Object -Unique)
     if ($statuses.Count -gt 1) { $lane = 'Needs sorting' }
     $cards.Add(@{
         Key = $group.Name
         Id = $group.Name
-        Title = $groupItems[0].Title
+        Title = $groupItems[0]['Title']
         Lane = $lane
         SourceStatus = ($statuses -join ' / ')
         Entries = $groupItems
-        LatestTicks = ($groupItems | Measure-Object FileUpdatedTicks -Maximum).Maximum
+        LatestTicks = (($groupItems | ForEach-Object { [long]$_['FileUpdatedTicks'] } | Measure-Object -Maximum).Maximum)
     })
 }
-foreach ($item in @($records | Where-Object { -not $_.Id })) {
-    $key = "$($item.SourcePath)#$($item.Line)"
+foreach ($item in @($records.ToArray() | Where-Object { -not $_['Id'] })) {
+    $key = "$($item['SourcePath'])#$($item['Line'])"
     $cards.Add(@{
         Key = $key
         Id = ''
-        Title = $item.Title
-        Lane = $item.Lane
-        SourceStatus = $item.SourceStatus
+        Title = $item['Title']
+        Lane = $item['Lane']
+        SourceStatus = $item['SourceStatus']
         Entries = @($item)
-        LatestTicks = $item.FileUpdatedTicks
+        LatestTicks = $item['FileUpdatedTicks']
     })
 }
 
@@ -180,24 +190,37 @@ $template = [System.IO.File]::ReadAllText($templatePath, [System.Text.Encoding]:
 $logoPath = Join-Path $PSScriptRoot 'assets\stemlab-logo.png'
 if (-not (Test-Path -LiteralPath $logoPath -PathType Leaf)) { throw "STEMLab logo not found: $logoPath" }
 $logoData = [Convert]::ToBase64String([System.IO.File]::ReadAllBytes($logoPath))
+$displayRepositoryRoot = if ($ForPages) { $sourceRepositoryUrl } else { $repoRoot }
 $payload = @{
     GeneratedAt = (Get-Date).ToString('yyyy-MM-dd HH:mm')
-    RepositoryRoot = $repoRoot
+    RepositoryRoot = $displayRepositoryRoot
     SourceBranch = $sourceBranch
     SourceCommit = $sourceCommit
-    Sources = @($activity | Sort-Object FileUpdatedTicks -Descending)
-    Cards = @($cards | Sort-Object LatestTicks -Descending)
+    Sources = @($activity.ToArray() | Sort-Object FileUpdatedTicks -Descending)
+    Cards = @($cards.ToArray() | Sort-Object LatestTicks -Descending)
 } | ConvertTo-Json -Depth 12 -Compress
 $payload = $payload.Replace('<', '\u003c').Replace('>', '\u003e').Replace('&', '\u0026')
 $html = $template.Replace('/*BOARD_DATA*/{}', $payload)
 $html = $html.Replace('/*LOGO_DATA*/', $logoData)
 
 $outputDir = Join-Path $env:LOCALAPPDATA 'STEMLab\MissionHQControlBoard'
-$outputPath = if ($OutputPath) { [System.IO.Path]::GetFullPath($OutputPath) } else { Join-Path $outputDir 'index.html' }
+$pagesOutputPath = [System.IO.Path]::GetFullPath((Join-Path $boardRepoRoot 'docs\index.html'))
+if ($ForPages) {
+    if ($OutputPath -and [System.IO.Path]::GetFullPath($OutputPath) -ne $pagesOutputPath) {
+        throw 'Pages output is fixed at docs\index.html in the board repository.'
+    }
+    $outputPath = $pagesOutputPath
+} elseif ($OutputPath) {
+    $outputPath = [System.IO.Path]::GetFullPath($OutputPath)
+} else {
+    $outputPath = Join-Path $outputDir 'index.html'
+}
 foreach ($protectedRoot in @($repoRoot, $boardRepoRoot)) {
     $repoPrefix = $protectedRoot.TrimEnd('\') + '\'
     if ($outputPath.StartsWith($repoPrefix, [System.StringComparison]::OrdinalIgnoreCase)) {
-        throw 'The generated board and index must stay outside both repositories.'
+        if (-not ($ForPages -and $outputPath -eq $pagesOutputPath)) {
+            throw 'Local generated board files must stay outside both repositories.'
+        }
     }
 }
 New-Item -ItemType Directory -Force -Path (Split-Path -Parent $outputPath) | Out-Null
