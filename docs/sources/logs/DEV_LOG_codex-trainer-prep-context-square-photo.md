@@ -1,0 +1,4 @@
+## 2026-11-13 - Add session context beside the square kit photo
+What changed: Added duration, CAPS codes and activity format beside the preparation checklist. The existing kit image now uses a square crop, centered and capped to fit its card.
+Why: Trainers need practical session context alongside the photo, and the image should match its frame without stretching or leaving large blank areas.
+Anything Khanyiso needs to know or confirm: The change applies across Trainer session guides and uses existing session data and approved kit photography; no new curriculum facts or generated imagery were introduced. Production build passed.

@@ -1,0 +1,4 @@
+## 2026-11-13 - Standardize Trainer and Admin page widths
+What changed: Added a shared 1320px dashboard content-width token and applied it to Admin workspaces, Trainer dashboard/programme/session/control containers, standalone Trainer panels, and their page headings. Narrow viewports continue to use the available width.
+Why: Trainer pages previously mixed 1050px, 1360px and 1400px caps while Admin used 1320px, so sections did not line up consistently.
+Anything Khanyiso needs to know or confirm: The maximum content width is now 1320px across both dashboards; responsive layouts remain fluid below that width. Production build passed.

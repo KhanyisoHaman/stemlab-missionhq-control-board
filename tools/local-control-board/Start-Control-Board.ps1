@@ -332,7 +332,7 @@ if ($TeamBoardPath) {
             Id = ''
             Title = $title
             Role = $owner
-            SourcePath = '00 AI System/Team/BOARD.md'
+            SourcePath = '00_AI System/Team/BOARD.md'
             SourceUri = $sourceUri
             Line = $i + 1
             FileUpdated = $teamBoardFile.LastWriteTime.ToString('yyyy-MM-dd HH:mm')
@@ -367,7 +367,7 @@ if ($TeamBoardPath) {
     if ($teamRowsIncluded -gt 0) {
         $activity.Add(@{
             Role = 'STEMLab Team Board'
-            SourcePath = '00 AI System/Team/BOARD.md'
+            SourcePath = '00_AI System/Team/BOARD.md'
             SourceUri = if ($ForPages -and $boardRepoUrl) { "$boardRepoUrl/blob/$boardRepoBranch/docs/work-items.md" } else { $localTeamUri }
             FileUpdated = $teamBoardFile.LastWriteTime.ToString('yyyy-MM-dd HH:mm')
             FileUpdatedTicks = Get-SortTimestamp $teamBoardFile.LastWriteTimeUtc
@@ -405,7 +405,7 @@ if ($TeamLogDirectory -and (Test-Path -LiteralPath $TeamLogDirectory -PathType C
             $logDateTime = [datetime]::MinValue
             [void][datetime]::TryParseExact($dateTimeText, @('yyyy-MM-dd HH:mm','yyyy-MM-dd'), [Globalization.CultureInfo]::InvariantCulture, [Globalization.DateTimeStyles]::AssumeLocal, [ref]$logDateTime)
             $programmeCategory = Get-CategoryForProgramme $programme $asked
-            $sourcePath = "00 AI System/Team/Log/$($teamLogFile.Name)"
+            $sourcePath = "00_AI System/Team/Log/$($teamLogFile.Name)"
             $snapshotUri = if ($ForPages -and $boardRepoUrl) { "$boardRepoUrl/blob/$boardRepoBranch/docs/work-log.md#entry-$slug" } else { "$teamLogUri#L$($lineIndex + 1)" }
             $notes = @()
             if ($done) { $notes += "Logged outcome: $done" }
@@ -461,7 +461,7 @@ if ($TeamLogDirectory -and (Test-Path -LiteralPath $TeamLogDirectory -PathType C
         }
         $activity.Add(@{
             Role = "Team log · $($teamLogFile.BaseName)"
-            SourcePath = "00 AI System/Team/Log/$($teamLogFile.Name)"
+            SourcePath = "00_AI System/Team/Log/$($teamLogFile.Name)"
             SourceUri = if ($ForPages -and $boardRepoUrl) { "$boardRepoUrl/blob/$boardRepoBranch/docs/work-log.md" } else { $teamLogUri }
             FileUpdated = $teamLogFile.LastWriteTime.ToString('yyyy-MM-dd HH:mm')
             FileUpdatedTicks = Get-SortTimestamp $teamLogFile.LastWriteTimeUtc
@@ -502,7 +502,7 @@ if ($ForPages -and $teamBoardRows.Count -gt 0) {
         $workItems.Add('- Status: ' + [System.Net.WebUtility]::HtmlEncode($row.Status))
         $workItems.Add('- Updated: ' + $row.Updated)
         if ($row.WaitingOn -and $row.WaitingOn -notin @('-', 'None', 'N/A')) { $workItems.Add('- Waiting on: ' + [System.Net.WebUtility]::HtmlEncode($row.WaitingOn)) }
-        $workItems.Add('- Source: 00 AI System/Team/BOARD.md, line ' + $row.SourceLine)
+        $workItems.Add('- Source: 00_AI System/Team/BOARD.md, line ' + $row.SourceLine)
         $workItems.Add('')
     }
     [System.IO.File]::WriteAllText($workItemsPath, ($workItems -join [Environment]::NewLine), [System.Text.UTF8Encoding]::new($false))
@@ -595,6 +595,17 @@ if (Test-Path -LiteralPath $pwaAssetSource -PathType Container) {
     }
 }
 
+$pwaFontSource = Join-Path $pwaAssetSource 'fonts'
+if (Test-Path -LiteralPath $pwaFontSource -PathType Container) {
+    $pwaFontTarget = Join-Path $pwaAssetTarget 'fonts'
+    New-Item -ItemType Directory -Force -Path $pwaFontTarget | Out-Null
+    Get-ChildItem -LiteralPath $pwaFontSource -File | ForEach-Object {
+        $targetFile = Join-Path $pwaFontTarget $_.Name
+        if ([System.IO.Path]::GetFullPath($_.FullName) -ne [System.IO.Path]::GetFullPath($targetFile)) {
+            Copy-Item -LiteralPath $_.FullName -Destination $targetFile -Force
+        }
+    }
+}
 Write-Output "Board created at: $outputPath"
 Write-Output "Source root: $repoRoot"
 Write-Output "Allowlisted source files: $($activity.Count)"

@@ -1,0 +1,31 @@
+## 2026-11-12 - Run finding-by-finding regression verification
+Ran 14 targeted source assertions against each QA finding, a real local Learner-login throttling check with a unique fake identity, unauthenticated role-boundary checks, service/header checks, and the production build and syntax checks. All executed checks passed.
+Why, if not obvious: Khanyiso asked that each fix be tested and the results distinguished from assumptions.
+Anything Khanyiso needs to know or confirm, including if this touches how anything looks or is laid out: Authenticated positive workflows and live screen-reader/desktop/mobile visual checks still need a signed-in browser review. The Chrome extension was not available through this session's tools and Computer Use had been stopped. The fake login attempts use a unique nonexistent Learner identity; their throttle entry expires automatically after ten minutes.
+## 2026-11-12 - Finish Trainer accessibility and report QA status
+Updated the Learner and Trainer screens for Grade/Class placement rules, class filters, individual and CSV onboarding, per-class badge awards, recent Trainer actions, stronger contrast, compact roster cards, clearer session guidance, and larger touch controls. Added an accessible data table to the Admin engagement chart and recorded the status of all findings in the QA report.
+Why, if not obvious: The requested fixes need a clear evidence trail and an honest handoff of residual items.
+Anything Khanyiso needs to know or confirm, including if this touches how anything looks or is laid out: The production build, hook/migration syntax, local app and PocketBase health, and local response headers are verified. The Chrome extension is not exposed as an available tool in this session, and Computer Use stopped on Escape; do a signed-in desktop/mobile visual review before merging. The South African voice and production edge headers remain device/deployment dependent. Localhost and PocketBase remain running.
+## 2026-11-12 - Harden session, login throttling and accessibility
+Moved PocketBase tokens to tab-scoped `sessionStorage` and remove any legacy `localStorage` token, added CSP/referrer/frame protections for Vite and CSP/referrer headers for PocketBase API responses, and changed Learner throttling to a hashed per-account limit plus a high IP backstop. Improved Trainer contrast, compact badge and placement rows, session touch targets, week-number contrast, the duplicated session summary, and the screen-reader equivalent table for Admin engagement data.
+Why, if not obvious: Resolve the remaining security and accessibility findings without replacing the existing adventure visual system.
+Anything Khanyiso needs to know or confirm, including if this touches how anything looks or is laid out: Session state now ends when the tab closes. Mobile roster rows are more compact and include Grade/Class. South African voice availability still depends on voices installed in the browser/operating system; the app names the active fallback voice.
+
+## 2026-11-12 - Add scoped Admin auth and Trainer class workflows
+Added a dedicated PocketBase `admins` auth collection, restricted Learner self-edits to name/avatar, added per-school learner onboarding with class assignment and one-time PINs, and added Trainer-scoped recent action history. Added Grade/Class roster targeting and CSV-template/import controls to the existing screens.
+Why, if not obvious: Address the security and workflow findings in QA-01, QA-02, QA-07 and QA-08 while preserving the current adventure page structure.
+Anything Khanyiso needs to know or confirm, including if this touches how anything looks or is laid out: Admin app sign-in now uses the scoped `admins` collection. A PocketBase superuser must provision an Admin auth record in the dashboard. Trainer roster gains filters and onboarding panels; Learner grade/class are display-only.
+
+## 2026-11-12 - Improve QA accessibility and response protections
+Started the requested QA fixes. Existing branch work log was created before implementation.
+Why, if not obvious: Khanyiso asked to resolve the findings in the accessibility/security QA report.
+Anything Khanyiso needs to know or confirm, including if this touches how anything looks or is laid out: No work has been merged or tagged; all work remains on this review branch.
+
+## 2026-11-12 - Fix accessibility, authorization, and Trainer workflow QA findings
+Address all findings in `QA_Report_Accessibility_Security_v1.0.md`: tighten learner placement permissions and Admin privilege scope, improve token/throttle/header hardening, correct contrast and layouts, complete class-aware Trainer workflows and action history, and resolve content, touch-target, chart, and narration gaps.
+Why, if not obvious: Khanyiso requested that all findings from the detailed QA report be fixed.
+Anything Khanyiso needs to know or confirm, including if this touches how anything looks or is laid out: This branch includes security and UI behavior changes. Learners will no longer edit grade/class; Trainer screens will gain class filtering and learner import/award workflows; Admin sign-in will move to scoped application Admin accounts, so migration/bootstrap requirements must be explained and verified.
+## 2026-11-12 - Finish Trainer accessibility and report QA status
+Updated the Learner and Trainer screens for Grade/Class placement rules, class filters, individual and CSV onboarding, per-class badge awards, recent Trainer actions, stronger contrast, compact roster cards, clearer session guidance, and larger touch controls. Added an accessible data table to the Admin engagement chart and recorded the status of all findings in the QA report.
+Why, if not obvious: The requested fixes need a clear evidence trail and an honest handoff of residual items.
+Anything Khanyiso needs to know or confirm, including if this touches how anything looks or is laid out: The production build, hook/migration syntax, local app and PocketBase health, and local response headers are verified. The Chrome extension is not exposed as an available tool in this session, and Computer Use stopped on Escape; do a signed-in desktop/mobile visual review before merging. The South African voice and production edge headers remain device/deployment dependent. Localhost and PocketBase remain running.

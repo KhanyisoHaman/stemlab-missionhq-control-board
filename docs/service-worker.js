@@ -1,5 +1,5 @@
-const CACHE_NAME = "stemlab-missionhq-board-v2";
-const CORE_ASSETS = ["./index.html", "./manifest.webmanifest", "./assets/app-icon-v2-192.png", "./assets/app-icon-v2-512.png"];
+const CACHE_NAME = "stemlab-missionhq-board-v3";
+const CORE_ASSETS = ["./index.html", "./manifest.webmanifest", "./assets/app-icon-v2-192.png", "./assets/app-icon-v2-512.png", "./assets/fonts/Fredoka-SemiBold.ttf", "./assets/fonts/Inter-Regular.ttf", "./assets/fonts/Inter-Medium.ttf", "./assets/fonts/Inter-SemiBold.ttf"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting()));
