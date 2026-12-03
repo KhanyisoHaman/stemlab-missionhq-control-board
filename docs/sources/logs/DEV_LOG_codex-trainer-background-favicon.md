@@ -1,5 +1,5 @@
 ## 2026-11-11 - Clarify the Trainer sign-in email format
-Change the Trainer login placeholder from a `.test` example to `name@school.education`, matching the school-specific addresses in the seeded login file.
+Change the Trainer login placeholder from a `.test` example to `[email omitted]`, matching the school-specific addresses in the seeded login file.
 Why, if not obvious: The old example suggested a domain that no longer matched the demo accounts.
 Anything Khanyiso needs to know or confirm, including if this touches how anything looks or is laid out: This updates only helper text in the sign-in form; it does not change account data or layout.
 
