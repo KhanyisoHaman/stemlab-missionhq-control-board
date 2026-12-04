@@ -53,7 +53,7 @@ h1,h2,h3,.eyebrow,.brandName,.title,.laneHead h2,.cardTitle,.modalKicker,.modalH
 .activityItem,.entry{border-color:var(--line)}
 .foot,.counts,.sub,.fresh,.panel p,.activityMeta,.meta,.muted{color:var(--muted)}
 a{color:var(--navy)}a:hover{color:var(--red)}
-.button:focus-visible,.search input:focus-visible,.toolbar select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid rgba(49,193,230,.65);outline-offset:2px}
+.button:focus-visible,.search input:focus-visible,.toolbar select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 dialog{border-radius:14px}dialog::backdrop{background:rgba(22,19,15,.55);backdrop-filter:blur(2px)}
     .tag.taskId{background:var(--navy);color:var(--cream);font-variant-numeric:tabular-nums;letter-spacing:.03em}
     .tag.status.blocked,.tag.category[data-category-color="red"]{background:rgba(228,29,50,.10);color:var(--ink);border:1px solid var(--red)}
@@ -171,7 +171,7 @@ dialog{border-radius:14px}dialog::backdrop{background:rgba(22,19,15,.55);backdro
         board.append(col);
       });
       const historyCount=cards.filter(card=>card.Lane==="History").length, needsSorting=cards.filter(card=>card.Lane==="Needs sorting").length, confirmedCount=cards.length-historyCount-needsSorting;
-      $("counts").textContent=confirmedCount+" status-confirmed · "+needsSorting+" need sorting · "+historyCount+" history entries · "+DATA.Sources.length+" sources";
+      $("counts").textContent=confirmedCount+" items with recorded status · "+needsSorting+" need sorting · "+historyCount+" history entries · "+DATA.Sources.length+" sources";
       renderSources();
     }
     function renderCard(card){
