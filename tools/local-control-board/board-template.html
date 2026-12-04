@@ -56,13 +56,19 @@ a{color:var(--navy)}a:hover{color:var(--red)}
 .button:focus-visible,.search input:focus-visible,.toolbar select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid rgba(49,193,230,.65);outline-offset:2px}
 dialog{border-radius:14px}dialog::backdrop{background:rgba(22,19,15,.55);backdrop-filter:blur(2px)}
     .tag.taskId{background:var(--navy);color:var(--cream);font-variant-numeric:tabular-nums;letter-spacing:.03em}
+    .tag.status.blocked,.tag.category[data-category-color="red"]{background:rgba(228,29,50,.10);color:var(--ink);border:1px solid var(--red)}
+    .brandName span{color:var(--navy)}a:hover{color:var(--navy);text-decoration:underline}
+    .assignment{font-size:12px;line-height:1.45}.foot,.activityMeta{font-size:12px;line-height:1.5}
+    .historyLane{grid-column:1/-1}.historyLane>.laneHead{cursor:pointer;list-style:none}.historyLane>.laneHead::-webkit-details-marker{display:none}.historyLane>.laneHead::after{content:"Show history";font-size:12px;font-weight:700;color:var(--navy)}.historyLane[open]>.laneHead::after{content:"Hide history"}.historyLane[open]>.laneHead{border-bottom:1px solid var(--line);margin-bottom:11px}.historyLane .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+    .earlierEntries{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}.earlierEntries summary{cursor:pointer;color:var(--navy);font-size:13px;font-weight:700}.earlierEntries[open] summary{margin-bottom:8px}
+    .updateStatus{flex:1 1 100%;min-height:0;color:var(--navy);font-size:12px}.updateStatus:empty{display:none}.updateStatus[data-error="true"]{color:var(--ink);background:rgba(228,29,50,.10);border:1px solid var(--red);border-radius:8px;padding:8px 10px}.button:disabled{opacity:.65;cursor:wait}
   </style>
 </head>
 <body>
   <main class="shell">
     <header class="top">
-      <div><div class="brandRow"><img class="brand" src="data:image/png;base64,/*LOGO_DATA*/" alt="STEMLab logo"><span class="brandDivider" aria-hidden="true"></span><div class="brandName">MISSION <span>HQ</span></div></div><div class="eyebrow">STEMLab · Mission HQ</div><h1 class="title">Team control board</h1><p class="sub">A read-only shared view of work, owners and progress. Details open in a focused view.</p></div>
-      <div class="fresh"><strong id="generatedAt">Preparing board…</strong><span id="buildNote">Built from the allowlisted files below. Source notes are not changed.</span></div>
+      <div><div class="brandRow"><img class="brand" src="data:image/png;base64,/*LOGO_DATA*/" alt="STEMLab logo"><span class="brandDivider" aria-hidden="true"></span><div class="brandName">MISSION <span>HQ</span></div></div><div class="eyebrow">STEMLab · Mission HQ</div><h1 class="title">Team control board</h1><p class="sub">A read-only snapshot of recorded work. Status and progress appear only when a source records them.</p></div>
+      <div class="fresh"><strong id="generatedAt">Preparing board…</strong><span id="buildNote">This page is a published snapshot. Refresh checks for a newer board; it does not fetch source logs.</span></div>
     </header>
     <section class="toolbar" aria-label="Board filters">
       <label class="search"><input id="search" type="search" placeholder="Find a task, comment, owner or subtask…" aria-label="Search tasks and details"></label>
@@ -71,9 +77,10 @@ dialog{border-radius:14px}dialog::backdrop{background:rgba(22,19,15,.55);backdro
       <select id="assigneeFilter" aria-label="Filter by assignee or session"><option value="">All assignments</option></select>
       <button class="button" id="expandAll" type="button">Expand all</button>
       <button class="button" id="collapseAll" type="button">Collapse all</button>
-      <button class="button" id="refreshData" type="button" aria-label="Refresh board data">Refresh board</button>
+      <button class="button" id="refreshData" type="button" aria-label="Check for a newer published board snapshot">Check for update</button>
       <button class="button" id="installApp" type="button" hidden>Install app</button>
-      <span class="counts" id="counts"></span>
+      <span class="counts" id="counts" role="status" aria-live="polite"></span>
+      <span class="updateStatus" id="updateStatus" role="status" aria-live="polite"></span>
     </section>
     <section class="board" id="board" aria-label="Kanban task lanes"></section>
     <section class="lower">
@@ -132,7 +139,7 @@ dialog{border-radius:14px}dialog::backdrop{background:rgba(22,19,15,.55);backdro
       assignments.forEach(v=>$("assigneeFilter").append(new Option(v,v)));
     }
     function render(){
-      $("generatedAt").textContent="Board refreshed "+safe(DATA.GeneratedAt)+" · "+safe(DATA.SourceBranch)+" @ "+safe(DATA.SourceCommit);
+      $("generatedAt").textContent="Snapshot generated "+safe(DATA.GeneratedAt)+" SAST · source "+safe(DATA.SourceBranch)+" @ "+safe(DATA.SourceCommit).slice(0,7);
       const query=$("search").value.trim().toLowerCase(), role=$("roleFilter").value, category=$("categoryFilter").value, assignment=$("assigneeFilter").value;
       const cards=DATA.Cards.filter(card=>{
         const matchesAssignment=!assignment||card.Assignee===assignment||card.Session===assignment;
@@ -140,7 +147,8 @@ dialog{border-radius:14px}dialog::backdrop{background:rgba(22,19,15,.55);backdro
       });
       const board=$("board");board.replaceChildren();
       LANES.forEach(lane=>{
-        const laneCards=cards.filter(c=>c.Lane===lane), col=make("section","lane"), head=make("div","laneHead"), title=make("h2","",lane), count=make("span","count",String(laneCards.length)), stack=make("div","cards");
+        const laneCards=cards.filter(c=>c.Lane===lane), isHistory=lane==="History", col=make(isHistory?"details":"section",isHistory?"lane historyLane":"lane"), head=make(isHistory?"summary":"div","laneHead"), title=make("h2","",lane), count=make("span","count",String(laneCards.length)), stack=make("div","cards");
+        if(isHistory)col.open=Boolean($("search").value.trim());
         head.append(title,count);col.append(head,stack);
         if(!laneCards.length)stack.append(make("div","empty","No cards in this lane."));
         else {
@@ -162,8 +170,8 @@ dialog{border-radius:14px}dialog::backdrop{background:rgba(22,19,15,.55);backdro
         }
         board.append(col);
       });
-      const currentCount=cards.filter(card=>card.Lane!=="History").length, historyCount=cards.length-currentCount;
-      $("counts").textContent=currentCount+" current items · "+historyCount+" history entries · "+DATA.Sources.length+" sources";
+      const historyCount=cards.filter(card=>card.Lane==="History").length, needsSorting=cards.filter(card=>card.Lane==="Needs sorting").length, confirmedCount=cards.length-historyCount-needsSorting;
+      $("counts").textContent=confirmedCount+" status-confirmed · "+needsSorting+" need sorting · "+historyCount+" history entries · "+DATA.Sources.length+" sources";
       renderSources();
     }
     function renderCard(card){
@@ -190,7 +198,8 @@ dialog{border-radius:14px}dialog::backdrop{background:rgba(22,19,15,.55);backdro
       expand.setAttribute("aria-controls",body.id);
       expand.addEventListener("click",()=>{body.hidden=!body.hidden;expand.setAttribute("aria-expanded",String(!body.hidden));expand.textContent=body.hidden?"＋ Expand":"− Collapse";});
       actions.append(expand);article.append(overview,actions,body);
-      card.Entries.forEach(entry=>body.append(renderEntry(card,entry)));
+      const orderedEntries=[...card.Entries].sort((a,b)=>Number(b.FileUpdatedTicks||0)-Number(a.FileUpdatedTicks||0));
+      if(orderedEntries.length){body.append(renderEntry(card,orderedEntries[0]));if(orderedEntries.length>1){const earlier=make("details","earlierEntries"),summary=make("summary","","Earlier source entries ("+(orderedEntries.length-1)+")");earlier.append(summary);orderedEntries.slice(1).forEach(entry=>earlier.append(renderEntry(card,entry)));body.append(earlier);}}
       body.addEventListener("click",event=>{if(event.target.closest("a")||event.target.closest(".subtaskButton"))return;openCardModal(card);});
       return article;
     }
@@ -207,6 +216,7 @@ dialog{border-radius:14px}dialog::backdrop{background:rgba(22,19,15,.55);backdro
     }
     function addField(grid,label,value){const box=make("div","detailField"),name=make("label","",label),text=make("div","",value);box.append(name,text);grid.append(box);}
     function openCardModal(card){
+      activeCard=card;
       $("modalKicker").textContent=valueOr(card.Category,"Needs category")+" · "+valueOr(card.Lane,"Needs sorting");
       $("modalTitle").textContent=card.Title;
       $("modalBack").classList.remove("visible");
@@ -220,7 +230,12 @@ dialog{border-radius:14px}dialog::backdrop{background:rgba(22,19,15,.55);backdro
       const progress=getProgress(card);addField(grid,"Completion",progress===null?"Not recorded":progress+"%");
       if(card.Description)addField(grid,"Scope",card.Description);if(card.WaitingOn)addField(grid,"Waiting on",card.WaitingOn);
       content.append(grid);
-      card.Entries.forEach(entry=>{
+      const orderedEntries=[...card.Entries].sort((a,b)=>Number(b.FileUpdatedTicks||0)-Number(a.FileUpdatedTicks||0));
+      if(orderedEntries.length){content.append(renderEntrySection(card,orderedEntries[0]));if(orderedEntries.length>1){const earlier=make("details","earlierEntries"),summary=make("summary","","Earlier source entries ("+(orderedEntries.length-1)+")");earlier.append(summary);orderedEntries.slice(1).forEach(entry=>earlier.append(renderEntrySection(card,entry)));content.append(earlier);}}
+      if(!orderedEntries.length)content.append(make("p","sourceStatus","No dated source entries are recorded for this task."));
+      if(!$("detailDialog").open)$("detailDialog").showModal();
+    }
+    function renderEntrySection(card,entry){
         const section=make("section","modalEntry"), head=make("div","modalEntryTitle"),group=make("div",""),h=make("h3","",safe(entry.Role)+" · "+safe(entry.EntryDate));
         group.append(h,make("p","sourceStatus","File updated "+safe(entry.FileUpdated)+" · "+safe(entry.EntryDateKind)));
         const source=link(entry.SourceUri,"Open source · line "+entry.Line);head.append(group,source);section.append(head);
@@ -228,9 +243,7 @@ dialog{border-radius:14px}dialog::backdrop{background:rgba(22,19,15,.55);backdro
         section.append(make("div","sectionTitle","Subtasks from source"));
         if(entry.Subtasks.length){entry.Subtasks.forEach(sub=>{const b=make("button","modalSubtask");b.type="button";b.append(make("strong","",(sub.Complete?"✓  ":"□  ")+sub.Text),make("span","",sub.Complete?"Completed in source":"Open the subtask details"));b.addEventListener("click",()=>openSubtaskModal(card,entry,sub));section.append(b);});}
         else section.append(make("p","sourceStatus","No checklist subtasks are recorded in this log entry."));
-        content.append(section);
-      });
-      if(!$("detailDialog").open)$("detailDialog").showModal();
+        return section;
     }
     function openSubtaskModal(card,entry,sub){
       $("modalKicker").textContent="Subtask · "+safe(entry.Role)+" · "+valueOr(card.Lane,"Needs sorting");
@@ -265,7 +278,7 @@ dialog{border-radius:14px}dialog::backdrop{background:rgba(22,19,15,.55);backdro
     $("modalClose").addEventListener("click",()=>$("detailDialog").close());
     $("modalBack").addEventListener("click",()=>{if(activeCard)openCardModal(activeCard);});
     $("detailDialog").addEventListener("click",event=>{if(event.target===$("detailDialog"))$("detailDialog").close();});
-    $("refreshData").addEventListener("click",async()=>{if("serviceWorker" in navigator&&location.protocol!=="file:"){try{const registration=await navigator.serviceWorker.getRegistration();if(registration)await registration.update();}catch(error){console.warn("Board update check failed",error);}}location.reload();});
+    $("refreshData").addEventListener("click",async()=>{const button=$("refreshData"),status=$("updateStatus");button.disabled=true;status.dataset.error="false";status.textContent="Checking the published board…";try{if(location.protocol==="file:")throw new Error("Hosted update checks require HTTPS.");if("serviceWorker" in navigator){const registration=await navigator.serviceWorker.getRegistration();if(registration)await registration.update();}const response=await fetch(new URL("index.html?refresh="+Date.now(),location.href),{cache:"no-store"});if(!response.ok)throw new Error("Board request failed with HTTP "+response.status);status.textContent="Update check complete. Reloading the published snapshot…";location.reload();}catch(error){button.disabled=false;status.dataset.error="true";status.textContent="Could not check for a newer board. Your current snapshot is still available; retry when connected to the internet.";}});
     let installPrompt=null;
     window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();installPrompt=event;$("installApp").hidden=false;});
     $("installApp").addEventListener("click",async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$("installApp").hidden=true;});
