@@ -18,7 +18,7 @@ The generator reads, but does not edit:
 
 - Every `*.md` file under Mission HQ `logs/` and `workflow/logs/`.
 - Every monthly `*.md` file under `00_AI System/Team/Log/`.
-- `00_AI System/Team/BOARD.md` when supplied with `TeamBoardPath`.
+- `00_AI System/Team/BOARD.md` (required via `TeamBoardPath` for every snapshot).
 
 The current Board determines current status. Entries without an explicit current status appear in History. Email addresses, ClickUp references, phone numbers, 13-digit identity numbers and labelled secrets/codes are redacted. Personal enquiry rows are omitted.
 

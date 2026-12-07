@@ -8,6 +8,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+if (-not $TeamBoardPath) { throw 'TeamBoardPath is required for every control-board snapshot.' }
 
 $boardRepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $repoRoot = $null
@@ -51,6 +52,8 @@ $sources = @($sources.ToArray())
 function ConvertTo-SafeText([string]$Text) {
     $value = $Text -replace '(?i)[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}', '[email omitted]'
     $value = $value -replace '(?i)\bClickUp\s+#?[A-Z0-9]{6,}\b', '[task reference omitted]'
+    $value = $value -replace '(?i)https?://(?:app\.)?clickup\.com/t/[A-Z0-9]+', '[task reference omitted]'
+    $value = $value -replace '(?i)\b123nx3kvy[a-z0-9]+\b', '[task reference omitted]'
     $value = $value -replace '(?i)(password|passphrase|secret|token|credential|\.env|\bPIN\b)\s*[:=].*', '$1: [sensitive content omitted]'
     $value = $value -replace '(?i)\b(?:PIN|OTP|one-time code)\s*[:=]?\s*\d{4,}\b', '[sensitive code omitted]'
     $value = $value -replace '(?<!\d)(?:\+?27|0)\s?(?:\d[\s-]?){9}(?!\d)', '[phone omitted]'
