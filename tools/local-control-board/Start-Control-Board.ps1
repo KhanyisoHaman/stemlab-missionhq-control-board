@@ -146,7 +146,7 @@ function Convert-TeamStatus([string]$Status) {
         '^(not started|to do|todo|backlog|queued|ready)$' { return 'To do' }
         '^(in progress|active|started)$' { return 'In progress' }
         '^(done|complete|completed|live)$' { return 'Done' }
-        '^(blocked|paused|deferred)$' { return 'Blocked' }
+        '^(blocked|paused|deferred)\b' { return 'Blocked' }
         '^(review|in review|QA|testing|needs audit)$' { return 'Review' }
         '^(waiting|on hold)$' { return 'Waiting' }
         default { return 'Needs sorting' }
@@ -197,7 +197,8 @@ function Get-SectionRecords($Source, [string]$FullPath) {
             FileUpdatedTicks = Get-SortTimestamp $file.LastWriteTimeUtc
             EntryDate = $sourceDate
             EntryDateKind = if ($headingDate) { 'Date from heading' } else { 'File updated time' }
-            Lane = $status.Lane
+            # Role logs are dated history; current status is sourced from the Team Board.
+            Lane = 'History'
             SourceStatus = $status.Value
             PercentComplete = $percentComplete
             Notes = $cleanBody
@@ -260,7 +261,7 @@ foreach ($group in $groups) {
     $lanes = @($groupItems | ForEach-Object { $_['Lane'] } | Select-Object -Unique)
     $lane = if ($lanes.Count -eq 1) { $lanes[0] } else { 'Needs sorting' }
     $statuses = @($groupItems | ForEach-Object { $_['SourceStatus'] } | Where-Object { $_ } | Select-Object -Unique)
-    if ($statuses.Count -gt 1) { $lane = 'Needs sorting' }
+    if ($statuses.Count -gt 1) { $lane = 'History' }
     $percentages = @($groupItems | Where-Object { $null -ne $_['PercentComplete'] } | ForEach-Object { [int]$_['PercentComplete'] } | Select-Object -Unique)
     $percentComplete = if ($percentages.Count -eq 1) { $percentages[0] } else { $null }
     $cards.Add(@{
@@ -320,6 +321,7 @@ if ($TeamBoardPath) {
         if (-not $title -or -not $updatedPart) { continue }
         $updated = [datetime]::ParseExact($updatedPart, 'yyyy-MM-dd', $null)
         $lane = Convert-TeamStatus $rawStatus
+        if ($teamSection -match '^Done(?:\s|$)' -and $rawStatus -match '^20\d{2}-\d{2}-\d{2}$') { $lane = 'Done' }
         if ($lane -eq 'Done' -and $updated -lt $cutoff) { continue }
         if ($title -match '(?i)\b(parent|school|learner|student)\s+(enquiry|query)|\b(?:L\.M\.|S\.S\.)') { continue }
         $slug = ($title.ToLowerInvariant() -replace '[^a-z0-9]+','-').Trim('-')
@@ -546,31 +548,50 @@ $payload = @{
     Cards = @($cards.ToArray() | Sort-Object LatestTicks -Descending)
 } | ConvertTo-Json -Depth 12 -Compress
 $payload = $payload.Replace('<', '\u003c').Replace('>', '\u003e').Replace('&', '\u0026')
-$html = $template.Replace('/*BOARD_DATA*/{}', $payload)
+$html = $template.Replace('/*BOARD_VIEW*/"board"', '"board"')
+$html = $html.Replace('/*BOARD_DATA*/{}', $payload)
 $html = $html.Replace('/*LOGO_DATA*/', $logoData)
+$backlogHtml = $template.Replace('/*BOARD_VIEW*/"board"', '"backlog"')
+$backlogHtml = $backlogHtml.Replace('/*BOARD_DATA*/{}', $payload)
+$backlogHtml = $backlogHtml.Replace('/*LOGO_DATA*/', $logoData)
+$historyHtml = $template.Replace('/*BOARD_VIEW*/"board"', '"history"')
+$historyHtml = $historyHtml.Replace('/*BOARD_DATA*/{}', $payload)
+$historyHtml = $historyHtml.Replace('/*LOGO_DATA*/', $logoData)
 
 $outputDir = Join-Path $env:LOCALAPPDATA 'STEMLab\MissionHQControlBoard'
 $pagesOutputPath = [System.IO.Path]::GetFullPath((Join-Path $boardRepoRoot 'docs\index.html'))
+$pagesBacklogPath = [System.IO.Path]::GetFullPath((Join-Path $boardRepoRoot 'docs\backlog.html'))
+$pagesHistoryPath = [System.IO.Path]::GetFullPath((Join-Path $boardRepoRoot 'docs\history.html'))
 if ($ForPages) {
     if ($OutputPath -and [System.IO.Path]::GetFullPath($OutputPath) -ne $pagesOutputPath) {
-        throw 'Pages output is fixed at docs\index.html in the board repository.'
+        throw 'Pages output is fixed at docs\index.html, docs\backlog.html and docs\history.html in the board repository.'
     }
     $outputPath = $pagesOutputPath
+    $backlogOutputPath = $pagesBacklogPath
+    $historyOutputPath = $pagesHistoryPath
 } elseif ($OutputPath) {
     $outputPath = [System.IO.Path]::GetFullPath($OutputPath)
+    $backlogOutputPath = Join-Path (Split-Path -Parent $outputPath) 'backlog.html'
+    $historyOutputPath = Join-Path (Split-Path -Parent $outputPath) 'history.html'
 } else {
     $outputPath = Join-Path $outputDir 'index.html'
+    $backlogOutputPath = Join-Path $outputDir 'backlog.html'
+    $historyOutputPath = Join-Path $outputDir 'history.html'
 }
 foreach ($protectedRoot in @($repoRoot, $boardRepoRoot)) {
     $repoPrefix = $protectedRoot.TrimEnd('\') + '\'
-    if ($outputPath.StartsWith($repoPrefix, [System.StringComparison]::OrdinalIgnoreCase)) {
-        if (-not ($ForPages -and $outputPath -eq $pagesOutputPath)) {
-            throw 'Local generated board files must stay outside both repositories.'
+    foreach ($candidateOutput in @($outputPath, $backlogOutputPath, $historyOutputPath)) {
+        if ($candidateOutput.StartsWith($repoPrefix, [System.StringComparison]::OrdinalIgnoreCase)) {
+            if (-not ($ForPages -and $candidateOutput -in @($pagesOutputPath, $pagesBacklogPath, $pagesHistoryPath))) {
+                throw 'Local generated board files must stay outside both repositories.'
+            }
         }
     }
 }
 New-Item -ItemType Directory -Force -Path (Split-Path -Parent $outputPath) | Out-Null
 [System.IO.File]::WriteAllText($outputPath, $html, [System.Text.UTF8Encoding]::new($false))
+[System.IO.File]::WriteAllText($backlogOutputPath, $backlogHtml, [System.Text.UTF8Encoding]::new($false))
+[System.IO.File]::WriteAllText($historyOutputPath, $historyHtml, [System.Text.UTF8Encoding]::new($false))
 
 $pwaSourceRoot = Join-Path $boardRepoRoot 'docs'
 $outputRoot = Split-Path -Parent $outputPath
@@ -607,6 +628,8 @@ if (Test-Path -LiteralPath $pwaFontSource -PathType Container) {
     }
 }
 Write-Output "Board created at: $outputPath"
+Write-Output "Backlog created at: $backlogOutputPath"
+Write-Output "History created at: $historyOutputPath"
 Write-Output "Source root: $repoRoot"
 Write-Output "Allowlisted source files: $($activity.Count)"
 Write-Output "Task cards: $($cards.Count)"
