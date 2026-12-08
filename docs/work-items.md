@@ -1,6 +1,6 @@
 # Current STEMLab work items
 
-Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent completed items are limited to the last 14 days; older open items are retained. Personal enquiry rows are omitted.
+Snapshot generated 2026-12-08 12:09 from the read-only Team Board. Recent completed items are limited to the last 14 days; older open items are retained. Personal enquiry rows are omitted.
 
 <a id="task-acknowledge-and-apply-rules-v1-2-document-content-readiness"></a>
 ## Acknowledge and apply RULES v1.2 document content readiness
@@ -10,7 +10,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Done
 - Updated: 2026-11-27
 - Waiting on: Read the strict document content readiness rule. The existing Tygervalley v0.2 contains open decisions, so treat it as a planning draft only. No new version or export until Khanyiso resolves material points in chat. Related [task reference omitted].
-- Source: 00_AI System/Team/BOARD.md, line 91
+- Source: 00_AI System/Team/BOARD.md, line 101
 
 <a id="task-acknowledge-and-apply-rules-v1-3-naming-and-completion"></a>
 ## Acknowledge and apply RULES v1.3 naming and completion
@@ -20,7 +20,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Done
 - Updated: 2026-11-27
 - Waiting on: Read and acknowledged the new naming and completion requirements. No files created or exported in this conversation; current redrafts remain waiting on rubric/pass and award decisions.
-- Source: 00_AI System/Team/BOARD.md, line 93
+- Source: 00_AI System/Team/BOARD.md, line 102
 
 <a id="task-acknowledge-rules-v1-3-naming-and-completion-rule"></a>
 ## Acknowledge RULES v1.3 naming and completion rule
@@ -60,7 +60,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: QA incomplete
 - Updated: 2026-11-21
 - Waiting on: Candidate codex/mhq-learner-mission-consistency-all-001 @ 7d720e8aaf5ddb445916b311ca604fd08b15c158 is integrated on the non-main QA runtime; build and diff checks passed. Independent static review passed the 36-session structure, locks, approved curriculum dispositions, answer guard and Session 1 completion gate. Rendered browser QA is blocked: Codex built-in browser failed before opening with a missing kernel-assets path, including after reset; QA checkout git status also remains unverified. No code change for the CAPS-summary note. No sign-in, workbook, credential, DB, service, main or push activity.
-- Source: 00_AI System/Team/BOARD.md, line 66
+- Source: 00_AI System/Team/BOARD.md, line 58
 
 <a id="task-apply-approved-session-1-learner-mission-pattern-to-36-sessions-across-terms-1-4"></a>
 ## Apply approved Session 1 learner mission pattern to 36 sessions across Terms 1–4
@@ -70,7 +70,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: In progress
 - Updated: 2026-11-19
 - Waiting on: Preserve Development dirty codex/bug-fixes 4/5 checkout. Under Khanyiso one-time delegation, operating decision: T3-S8 maps to D.7 with explicit input-processing-output activity; T4-S8 stays untagged year-end consolidation; add a brief C.6/C.7 pattern recognition-and-completion warm-up to T4-S5 Full Course Code, preserving the nine-session plan. PO to incorporate into brief/spec; no code/data changed.
-- Source: 00_AI System/Team/BOARD.md, line 77
+- Source: 00_AI System/Team/BOARD.md, line 68
 
 <a id="task-apply-khanyiso-s-whole-computer-takeover-restriction"></a>
 ## Apply Khanyiso&#39;s whole-computer takeover restriction
@@ -80,7 +80,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Waiting
 - Updated: 2026-11-26
 - Waiting on: Precise correction delivered to 17 available Codex employee threads: only the Computer Use function that takes over the whole computer is restricted without Khanyiso&#39;s direct task-specific permission. Browser UI, Chrome extension, screenshots, native agent actions and other approved tools remain available under existing rules. Head of Education thread was unavailable; no direct Claude/Cowork messaging channel is exposed here.
-- Source: 00_AI System/Team/BOARD.md, line 59
+- Source: 00_AI System/Team/BOARD.md, line 52
 
 <a id="task-approve-proposed-duneforge-v1-7-educational-sequence"></a>
 ## Approve proposed DuneForge v1.7 educational sequence
@@ -130,7 +130,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Waiting
 - Updated: 2026-12-02
 - Waiting on: #2 Weeemake M1 rebuilt locally as custom v1.0 from the clean Education handoff; exact ZIP passed local checks and Design Lead source/layout PASS. Exact ZIP SHA-256 7b3ecef16c65beb0ee3f8664f6e4730c784e173758173633fba85d461adbbb13. Not uploaded. Existing course 36 activity 1561 remains the hidden review copy per the Board; no live Moodle recheck or Moodle change in this turn. Tracker row 14 corrected to 1561 and records v1.0 PASS, upload pending. Upload blocker: this session has no Chrome extension upload control; Computer Use is allowed only when the upload picker is already open. ClickUp task creation was attempted but blocked by the daily API cap, so no ticket ID exists.
-- Source: 00_AI System/Team/BOARD.md, line 31
+- Source: 00_AI System/Team/BOARD.md, line 29
 
 <a id="task-build-and-upload-custom-scorm-for-iot-module-1"></a>
 ## Build and upload custom SCORM for IoT Module 1
@@ -140,7 +140,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Done
 - Updated: 2026-11-26
 - Waiting on: Moodle course 12, Module 1: SCORM activity id1540 added. Six-card kid-friendly deck launches and passed Preview-mode checks for the smart-doorbell response, Sense→Send→Receive→Act path, greenhouse information-flow diagram, three IoT examples, and final dashboard check. SCORM completion saved in Preview mode; Moodle completion requirement set to Completed. M2–M10 remain restricted. Final ZIP is 744 KB after meeting Moodle&#39;s upload gateway limit; Inter falls back to system sans-serif, Fredoka display font and approved images retained. [task reference omitted]
-- Source: 00_AI System/Team/BOARD.md, line 62
+- Source: 00_AI System/Team/BOARD.md, line 96
 
 <a id="task-build-and-upload-one-jeep-expedition-scorm-m01"></a>
 ## Build and upload one Jeep Expedition SCORM M01
@@ -260,7 +260,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Done
 - Updated: 2026-11-27
 - Waiting on: Completed visual revision v1.2 DOCX/PDF: Fredoka headings, Inter body, natural-ratio logo and rule clearance. Preserved 36 weekly modules, confirmed Tue/Thu 15:30–17:00, delivered Year 1 coverage baseline, approved robot sequence, official 6-in-1 capability bounds, rubric and recognition. Gate: 0 FAIL/0 WARN; PDF 7 pages, all pages visually inspected, no clipping/replacement glyphs. v1.1 archived. No source notes in deliverables. [task reference omitted].
-- Source: 00_AI System/Team/BOARD.md, line 87
+- Source: 00_AI System/Team/BOARD.md, line 98
 
 <a id="task-complete-22-bootcamp-moodle-shell-and-role-setup"></a>
 ## Complete 22 bootcamp Moodle shell and role setup
@@ -280,7 +280,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: In progress
 - Updated: 2026-12-02
 - Waiting on: Published to `codex/alpha-local-control-board` at `c75aa2cc12d49e14b8e37cc8b8d81807d4199811`; [live Pages board](https://khanyisohaman.github.io/stemlab-missionhq-control-board/). Build contains 925 task/history cards from 54 allowlisted sources. Privacy and script/PWA checks passed. Design Lead approved both v2 icons; live manifest, service worker and 512 px icon hash verified. Four weekday refresh/publish checks remain active. Waiting for CoS source/status confirmation; progress is shown only when explicitly recorded.
-- Source: 00_AI System/Team/BOARD.md, line 12
+- Source: 00_AI System/Team/BOARD.md, line 11
 
 <a id="task-complete-section-e-admin-learner-change-history"></a>
 ## Complete Section E Admin Learner change-history
@@ -300,7 +300,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Waiting
 - Updated: 2026-11-17
 - Waiting on: Brand and Design Lead to reply after finishing the current task
-- Source: 00_AI System/Team/BOARD.md, line 73
+- Source: 00_AI System/Team/BOARD.md, line 64
 
 <a id="task-confirm-jeep-expedition-m01-v0-3-packaged-cover-production-gate"></a>
 ## Confirm Jeep Expedition M01 v0.3 packaged cover production gate
@@ -360,7 +360,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Waiting
 - Updated: 2026-11-25
 - Waiting on: All five roles notified and acknowledged. PM inventory found app config/CSP target 8091, while README and PocketBase startup script still use 8090; seed-demo is destructive and excluded. Development now reports PB running on 127.0.0.1:8091, PID 34584, health 200, using the existing QA seed with this worktree&#39;s hooks/migrations and automigrations disabled; it also reports no 8090 listener in its check. No pre/post DB hashes were captured. This conflicts with the coordination-only port scope relayed to CoS; CoS ordered no further service/data action and asked for the exact authorization reference and read-only integrity evidence. Preserve the current state pending owner/PM reconciliation; no stop/restart/reconfigure.
-- Source: 00_AI System/Team/BOARD.md, line 65
+- Source: 00_AI System/Team/BOARD.md, line 57
 
 <a id="task-coordinate-scorm-support-with-platforms-admin"></a>
 ## Coordinate SCORM support with Platforms Admin
@@ -370,7 +370,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Done
 - Updated: 2026-12-02
 - Waiting on: Read-only Moodle check of course 35 confirms visible Battle Bots Arena SCORM activities M01–M10 IDs 1621–1630. M01 has no date lock; M02–M10 sections show Available from 1 January 2050. Existing hidden review copies 1584 and 1619 remain present. No Moodle changes.
-- Source: 00_AI System/Team/BOARD.md, line 44
+- Source: 00_AI System/Team/BOARD.md, line 92
 
 <a id="task-coordinate-section-j-j2-runtime-blocker-and-j1-decision-handoff"></a>
 ## Coordinate Section J J2 runtime blocker and J1 decision handoff
@@ -380,7 +380,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Waiting
 - Updated: 2026-11-23
 - Waiting on: J7 targets PocketBase `_superusers`; the additive migration is uncommitted/unapplied. Disposable verification aborted safely: 8091 is occupied by PID 22020 serving the shared QA data path. Backend did not query, stop, or modify it; no test data or processes were created. CoS asked Backend to identify the service owner and whether 8091 can be released or an approved isolated fixed-port runtime exists. No alternate port or replacement. No credentials, shared QA, browser/formal QA, integration, main, merge, or push. J1/J2 holds remain.
-- Source: 00_AI System/Team/BOARD.md, line 76
+- Source: 00_AI System/Team/BOARD.md, line 67
 
 <a id="task-coordinate-section-j-security-and-school-lifecycle"></a>
 ## Coordinate Section J security and school lifecycle
@@ -390,7 +390,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: In progress
 - Updated: 2026-11-25
 - Waiting on: J2 Backend has a fresh status-verifiable checkout at its exact base and a bounded route-guard assignment. Managed worktree creation for the local Section J integration/FE task keeps failing `git status`; CoS approved standalone local clone(s) from the verified source at exact e50a958, with branch/root/full-SHA/clean-status checks before edits. Frozen invalid worktrees and source root stay untouched. Integrator must review the J11 purge invitation-cleanup patch proposal. Migration-history check, approved runtime and formal QA remain open.
-- Source: 00_AI System/Team/BOARD.md, line 60
+- Source: 00_AI System/Team/BOARD.md, line 53
 
 <a id="task-coordinate-stemlab-four-stream-workflow-audit-and-report"></a>
 ## Coordinate STEMLab four-stream workflow audit and report
@@ -470,7 +470,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: In progress
 - Updated: 2026-12-02
 - Waiting on: Day 1 v0.12 PPTX/PDF saved for review. HoE approved the revised loose-materials visual; Beta reviewed all 21 pages and found no visible layout/readability issue. Route graphics are PNG with no SVG fallback entries; Slide 9 prompts numbered. STEMLab gate: 0 FAIL, 0 WARN; package integrity and slide count pass. PDF is approximate, not native PowerPoint; native PowerPoint render unverified and office schema validation unavailable (`defusedxml` missing). v0.10 remains at its active path because file is in use; preserved without force-closing. [task reference omitted].
-- Source: 00_AI System/Team/BOARD.md, line 78
+- Source: 00_AI System/Team/BOARD.md, line 69
 
 <a id="task-diagnose-chrome-moodle-upload-blocker-precisely"></a>
 ## Diagnose Chrome Moodle upload blocker precisely
@@ -510,7 +510,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: In progress
 - Updated: 2026-12-03
 - Waiting on: RULES v1.13 Rule 48 and Team README v1.7 now define receipt acknowledgement, exact queue position, actual-start notice, completion evidence, 5/10-minute follow-up, blocker reporting with three safe attempts routed by the requester to Fred, and a task-manager subagent where supported. The existing approved tracker remains durable and the session owner accountable. Connected sessions are being notified; acknowledgements and actual starts are tracked separately. [task reference omitted]
-- Source: 00_AI System/Team/BOARD.md, line 15
+- Source: 00_AI System/Team/BOARD.md, line 13
 
 <a id="task-export-battle-bots-arena-m1-scorm-hero-derivative"></a>
 ## Export Battle Bots Arena M1 SCORM hero derivative
@@ -530,7 +530,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: In progress
 - Updated: 2026-12-03
 - Waiting on: 3 Dec read-only Moodle audit: complete 10/10 visible for #1, #17-#22. Missing: #3 M3-M10; #4, #5, #6, #7, #9, #14, #15 M2-M10; #2, #8, #10, #11, #12, #13, #16 all ten (M1 hidden only). Khanyiso approved on 3 Dec (Q-20261203-07): make the hidden M1 copies visible to all Learners now. Done 3 Dec 15:31 SAST and verified: M1 shown on #2 (1561), #8 (1567), #10 (1569), #11 (1571), #12 (1587), #13 (1572), #16 (1576), no access restrictions; #8 old copy 1232 left hidden. #2 activity 1561 renamed &#39;Weeemake Multi-Build Lab Module 1&#39; on Khanyiso&#39;s yes (still v0.8); v1.0 (PASS) upload is blocked because this session has no file-upload path to Moodle. Weeemake M02-M10 v1.0 packaged 3 Dec from Angela&#39;s handoff v1.0 (Weeemake_Multi_Build_Lab_Custom_SCORM_v1.1/packages_zip_v1.0): ZIP, manifest, parity, JS syntax and scripted click-through pass; Design Lead and Studio Director gates open (M01 cover reused); M10 award wording removed, Angela to confirm. Upload waits on Khanyiso&#39;s choice of route. M02-M10 waits on Head of Education handoffs (Q-20261203-09). Tracker rows 16-34 need reconciling.
-- Source: 00_AI System/Team/BOARD.md, line 21
+- Source: 00_AI System/Team/BOARD.md, line 19
 
 <a id="task-fix-robotics-engineers-1-m02-m10-moodle-section-placement-defect"></a>
 ## Fix Robotics Engineers #1 M02-M10 Moodle section-placement defect
@@ -610,7 +610,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Waiting
 - Updated: 2026-11-21
 - Waiting on: QA to independently review codex/mhq-learner-mission-consistency-all-001 @ 7d720e8aaf5ddb445916b311ca604fd08b15c158. Fast-forward and build/diff checks pass. Review note: Session 1 footer copy now names the automatic gate; confirm in QA. No QA PASS claimed.
-- Source: 00_AI System/Team/BOARD.md, line 67
+- Source: 00_AI System/Team/BOARD.md, line 59
 
 <a id="task-iot-18-modules-3-10-education-storyboards-and-activity-briefs"></a>
 ## IoT #18 Modules 3–10 education storyboards and activity briefs
@@ -640,7 +640,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Waiting
 - Updated: 2026-11-20
 - Waiting on: PocketBase offline-banner incident remains open: Backend reports seven real 8091 health checks 200 with ACAO *; FE reports page stays connected through a 10s retry while service is healthy. Isolated Node harness (503,503,503,200) modeled online at 30s; this is not rendered-browser proof. Codex built-in browser has no documented per-tab offline toggle, request interception, or Network/Console logs; no Playwright available. No code delta; Integrator confirms no merge. Next safe test requires an already available isolated browser with request routing/offline override. No sign-in/QA or shared service/data/credential changes.
-- Source: 00_AI System/Team/BOARD.md, line 69
+- Source: 00_AI System/Team/BOARD.md, line 61
 
 <a id="task-mission-hq-part-4-sections-a-to-j-and-part-5-build"></a>
 ## Mission HQ Part 4 (Sections A to J) and Part 5 build
@@ -650,7 +650,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: In progress
 - Updated: 2026-12-03
 - Waiting on: The 21 Nov ask for Khanyiso to clarify routing in the Backend chat is superseded by the Alpha, Beta, Delta and Gamma team model (30 Nov, rule 33). Peter to assign the remaining Section J and Part 5 work to a team.
-- Source: 00_AI System/Team/BOARD.md, line 75
+- Source: 00_AI System/Team/BOARD.md, line 66
 
 <a id="task-mission-hq-section-j-j1-password-reset-coordination"></a>
 ## Mission HQ Section J J1 password reset coordination
@@ -679,7 +679,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Session: CAD4ALL Design Lead
 - Status: Not started
 - Updated: 2026-12-02
-- Source: 00_AI System/Team/BOARD.md, line 80
+- Source: 00_AI System/Team/BOARD.md, line 71
 
 <a id="task-new-stemlab-brand-identity-and-design-system-built-from-the-mission-hq-design"></a>
 ## New STEMLab brand identity and design system, built from the Mission HQ design
@@ -689,7 +689,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Waiting
 - Updated: 2026-11-27
 - Waiting on: v2.0 guideline approved by Khanyiso on 2026-11-24. Reference-aligned letterhead, Learner progress report and worksheet v0.2 remain working versions with editable DOCX, PDF proofs, page previews and ZIP. Earlier certificate and Staff ID mockups archived. Canva certificate and Learner ID paused per Khanyiso&#39;s latest direction. Word visual check attempted in read-only Word recovery preview; Word flagged unreadable content and opened a recovered copy only. Pages 1–2 inspected: page 2 is largely empty; logo/header-rule clearance is not confirmable from this preview. Source file unchanged. Clean Word rendering still needed; PDF proofs were visually reviewed.
-- Source: 00_AI System/Team/BOARD.md, line 79
+- Source: 00_AI System/Team/BOARD.md, line 70
 
 <a id="task-note-for-all-codex-sessions-rules-v1-11-and-team-readme-v1-6-are-live"></a>
 ## NOTE FOR ALL CODEX SESSIONS: RULES v1.11 and Team README v1.6 are live
@@ -759,7 +759,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Waiting
 - Updated: 2026-11-21
 - Waiting on: PM to provide the separate J1 Backend handoff. FE-only candidate `codex/mhq-section-j1-integration-001` is at `7a164255c06c...`; it contains FE commit `5bdbd17ff4aa6a4a9d3e0b7c18c21f663fef8035` and the Integration log entry. `git diff --check` passed; build skipped because node_modules is absent. No backend changes or QA.
-- Source: 00_AI System/Team/BOARD.md, line 68
+- Source: 00_AI System/Team/BOARD.md, line 60
 
 <a id="task-prepare-package-size-scorm-logo-derivative"></a>
 ## Prepare package-size SCORM logo derivative
@@ -799,7 +799,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Waiting
 - Updated: 2026-11-27
 - Waiting on: Saved `00_AI System/Templates/Word/STEMLab_Word_Template_v2.1.docx`; gate 0 FAIL/0 WARN and XML font/logo geometry checks passed. In-app visual preview was unavailable. CoS asked to arrange visual review before teamwide use. [task reference omitted].
-- Source: 00_AI System/Team/BOARD.md, line 94
+- Source: 00_AI System/Team/BOARD.md, line 80
 
 <a id="task-previous-tygervalley-year-3-curriculum-plan-for-2027"></a>
 ## Previous Tygervalley Year 3 curriculum plan for 2027
@@ -809,7 +809,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Done
 - Updated: 2026-11-27
 - Waiting on: Earlier v0.2 files are archived and superseded by the approved v0.3 plan. No MindSmith/course changes. [task reference omitted].
-- Source: 00_AI System/Team/BOARD.md, line 89
+- Source: 00_AI System/Team/BOARD.md, line 100
 
 <a id="task-produce-iot-scorm-artwork-for-modules-1-10"></a>
 ## Produce IoT SCORM artwork for Modules 1–10
@@ -829,7 +829,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Done
 - Updated: 2026-11-27
 - Waiting on: Added strict rule to shared RULES.md v1.2, preserved v1.1 in Archive, and notified 18 employee Codex chats, including Head of Education. The policy also applies to Claude and scheduled work through shared RULES.md.
-- Source: 00_AI System/Team/BOARD.md, line 58
+- Source: 00_AI System/Team/BOARD.md, line 95
 
 <a id="task-provide-shared-v2-0-visual-clearance-for-14-m1-scorms"></a>
 ## Provide shared v2.0 visual clearance for 14 M1 SCORMs
@@ -899,7 +899,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: In progress
 - Updated: 2026-12-01
 - Waiting on: RULES.md v1.5 and the Platforms Admin role card prohibit MindSmith with no exceptions. Fresh Education handoff v1.1 uses Outline v1.3 section 20 and approved local capability sources only. All ten custom SCORM 1.2 v1.0 packages are built and pass CRC, root manifest/index launch, 11/11 manifest references and archive parity. Design Lead source/layout PASS is recorded for all ten exact ZIP hashes; Studio Director cleared all ten cover photos with Trainer caveat captions, including replacement M02/M07 and selected M09 v1.1. Tracker row #20 now reflects the complete build. No replacement package is uploaded to Moodle; existing activity 1584 remains the old hidden M01 review copy (0 attempts). Next: upload all ten new activities visibly and retain M02 learner restriction.
-- Source: 00_AI System/Team/BOARD.md, line 22
+- Source: 00_AI System/Team/BOARD.md, line 20
 
 <a id="task-rebuild-coding-inventors-19-m01-m10-as-custom-scorm-from-approved-local-content"></a>
 ## Rebuild Coding Inventors #19 M01-M10 as custom SCORM from approved local content
@@ -949,7 +949,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Waiting
 - Updated: 2026-11-27
 - Waiting on: Tracker now uses Needs audit only for redesigned SCORM that is live; the 26 Nov audit confirms five shells with no MindSmith URL/SCORM and records M2-only links in #2 and #8 without resolving SCORM presence. IoT course 12 SCORM is live as activities 1540–1549 and marked Needs audit. Sixteen live-status cells are blank because exact positive activity evidence is not captured in the audit note. Chrome navigation from the signed-in IoT page failed; no Moodle changes.
-- Source: 00_AI System/Team/BOARD.md, line 56
+- Source: 00_AI System/Team/BOARD.md, line 50
 
 <a id="task-redesign-and-build-iot-modules-1-10-scorm-packages"></a>
 ## Redesign and build IoT Modules 1–10 SCORM packages
@@ -1019,7 +1019,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Waiting
 - Updated: 2026-12-03
 - Waiting on: Guide v1.4 delivered and reviewed. Waiting on Jody, not Khanyiso (Khanyiso, 3 Dec). [task reference omitted]
-- Source: 00_AI System/Team/BOARD.md, line 70
+- Source: 00_AI System/Team/BOARD.md, line 62
 
 <a id="task-research-and-install-communications-officer-skills"></a>
 ## Research and install Communications Officer skills
@@ -1039,7 +1039,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: In progress
 - Updated: 2026-11-27
 - Waiting on: CoS and Development escalated read-only checks now verify linked checkout C:\Users\Dell\.codex\worktrees\section-e-admin-history-be-linked\Mission_HQ_Prototype; branch codex/section-e-admin-change-history-be-001; HEAD 3bdbdb2c9d4afe89006229a74b1fd3593cc4f194; clean status; no remotes. Development requested separate write access for only assigned files. An extra managed checkout named section-e-admin-history-recovery was created; it must remain untouched with no cleanup. No code edits, service/data/QA, merge or push.
-- Source: 00_AI System/Team/BOARD.md, line 54
+- Source: 00_AI System/Team/BOARD.md, line 48
 
 <a id="task-review-3d-printing-and-prototyping-10-m1-scorm-v0-7-design-layout"></a>
 ## Review 3D Printing and Prototyping #10 M1 SCORM v0.7 design/layout
@@ -1119,7 +1119,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Done
 - Updated: 2026-11-30
 - Waiting on: Source/layout PASS: supplied ZIP SHA-256 matches; all 9 ZIP entries match source; SCORM 1.2 manifest launches index.html, all refs resolve and CRC passes. Approved IoT SCORM v0.3 style is applied: Cream canvas, warm near-white 20 px panel with approved soft shadow, fine neutral card edges, Red action, 16 px body, Fredoka registered, simple Ink photo frame and 8:5 contain image. Responsive rules, accessible focus and navigation focus to new heading are present. No remaining source/layout fixes. Rendered layout and image content were not reviewed; Studio Director image decision remains separate. No package or Moodle changes. [task reference omitted]
-- Source: 00_AI System/Team/BOARD.md, line 48
+- Source: 00_AI System/Team/BOARD.md, line 94
 
 <a id="task-review-ai-smart-systems-17-m01-m10-scorm-cover-photos"></a>
 ## Review AI Smart Systems #17 M01-M10 SCORM cover photos
@@ -1159,7 +1159,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Waiting
 - Updated: 2026-11-30
 - Waiting on: Exact supplied ZIP hash matches; 9/9 source parity, SCORM 1.2 manifest launches index.html, all refs resolve and ZIP CRC passes. 16 px reading baseline, Fredoka heading declarations, 8:5 contain image frame, responsive stacking and heading focus management are present. Remaining fix: CSS references Fredoka for headings but does not define `@font-face`; the packaged font is not loaded. Register assets/Fredoka-Variable.ttf as Fredoka. Rendered review not available; image-content review remains with Studio Director. No package or Moodle changes. [task reference omitted]
-- Source: 00_AI System/Team/BOARD.md, line 49
+- Source: 00_AI System/Team/BOARD.md, line 43
 
 <a id="task-review-all-22-bootcamp-badge-images-for-moodle"></a>
 ## Review all 22 bootcamp badge images for Moodle
@@ -1189,7 +1189,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Waiting
 - Updated: 2026-11-30
 - Waiting on: Exact ZIP hash matches supplied value; 9/9 source parity, SCORM 1.2 manifest launches index.html, all refs resolve and CRC passes. Main panel, fine inner surfaces, Red primary style declarations, Fredoka registration, 16 px body, 8:5 contain frame, responsive rules and heading focus are present. Remaining cascade fix: final `.action` rule still wins with `background:var(--navy)!important` and Navy border, despite a later non-important Red rule. Change winning background/border to Red while retaining white text and no shadow. Rendered review unavailable; Studio Director image review is separate. No package or Moodle changes. [task reference omitted]
-- Source: 00_AI System/Team/BOARD.md, line 25
+- Source: 00_AI System/Team/BOARD.md, line 23
 
 <a id="task-review-arduino-coding-13-m1-scorm-v0-9-design-layout"></a>
 ## Review Arduino Coding #13 M1 SCORM v0.9 design/layout
@@ -1229,7 +1229,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Waiting
 - Updated: 2026-11-30
 - Waiting on: Exact supplied ZIP hash matches; source parity 9/9, SCORM 1.2 manifest launches index.html, all refs resolve, CRC passes. Main panel, red action, 16 px body baseline, Fredoka headings, contained photo frame and responsive rules match IoT SCORM v0.3. Source/layout REDO: `.goal`, `.info-card`, `.form-item`, `.note`, `.question`, `.option`, `.score` and `.end-card` still have 2 px Ink borders; goal/info/form/question retain card shadows. Replace with fine neutral edges and near-white surfaces; keep the deep soft shadow on the main panel. Navigation does not move focus to the new heading. No rendered or image-content review, package or Moodle change. [task reference omitted]
-- Source: 00_AI System/Team/BOARD.md, line 29
+- Source: 00_AI System/Team/BOARD.md, line 27
 
 <a id="task-review-battle-bots-arena-20-m1-scorm-v0-7-design-layout"></a>
 ## Review Battle Bots Arena #20 M1 SCORM v0.7 design/layout
@@ -1289,7 +1289,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Waiting
 - Updated: 2026-11-30
 - Waiting on: Exact ZIP hash matches supplied value; source parity 9/9, SCORM 1.2 manifest launches index.html, all refs resolve, CRC passes. Main panel, Red primary action, 16 px body baseline, Fredoka headings, contained 8:5 photo frame and responsive rules match IoT SCORM v0.3. Source/layout REDO: `.goal`, `.info-card`, `.form-item`, `.note`, `.question`, `.option`, `.score` and `.end-card` retain 2 px Ink borders; goal/info/form/question retain shadows. `.diagram-card,.sequence-demo` retain 2 px Ink borders and `var(--shadow)`; `.choice-button` retains a 2 px Ink border. Apply fine neutral edges, remove offset card shadows and use near-white card fills; reserve the deep soft shadow for the main panel. Navigation does not move focus to the new heading. No rendered or image-content review, package or Moodle change. [task reference omitted]
-- Source: 00_AI System/Team/BOARD.md, line 50
+- Source: 00_AI System/Team/BOARD.md, line 44
 
 <a id="task-review-current-m1-scorm-covers-2-3-5-and-8-create-needed-replacement-artwork"></a>
 ## Review current M1 SCORM covers #2, #3, #5 and #8; create needed replacement artwork
@@ -1359,7 +1359,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Waiting
 - Updated: 2026-12-02
 - Waiting on: No v0.10 PDF/rendered slide images available in the deck folder. Whole-computer review is prohibited by RULES.md v1.7; need a non-takeover PDF render or slide images to verify slides 2, 3, 4 and 6. Standalone icon-family PNG looks cohesive, but in-deck placement, rounded raster treatment, spacing and alignment remain unverified. No file edits.
-- Source: 00_AI System/Team/BOARD.md, line 17
+- Source: 00_AI System/Team/BOARD.md, line 15
 
 <a id="task-review-duneforge-days-3-4-engineering-morning-coding-afternoon-alignment"></a>
 ## Review DuneForge Days 3–4 engineering-morning/coding-afternoon alignment
@@ -1459,7 +1459,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Waiting
 - Updated: 2026-11-26
 - Waiting on: Rendered Chrome review completed for current `packages_v0.2.3_DRAFT`, M01–M10; latest files corrected M5 path, M6/M7 mission copy and M9 caption. Representative M02/M05/M07/M08/M09 mobile screens at 390&#215;844 stack without horizontal overflow. M3 practical instruction remains with Head of Education/Trainer validation. Khanyiso requires generated photographic covers; illustration candidates are excluded. Photo reviews: M1 v0.4/v0.5 superseded; M1 v0.6 approved; M2 v0.1/v0.2 superseded; M2 v0.3 approved; M3 v0.1 approved as draft conceptual cover only; M4 v0.1–v0.3 superseded; M4 v0.4 approved; M5 v0.1 superseded; M5 v0.2 approved; M6 v0.1/v0.2 superseded; M6 v0.3 and M7–M10 v0.1 approved as draft candidates. Khanyiso approved IoT #18 visual system v0.3 for the #18 rebuild only; it is not the shared bootcamp standard. Khanyiso&#39;s exact asset-set approval remains required before use. No package/Moodle change. Reviews: `03_Programmes/Bootcamps/Internet of Things/SCORM Design/IoT_SCORM_Rendered_Visual_Review_v0.2.3_DRAFT_2026-11-26.md`; `IoT_SCORM_Image_Review_v0.3_DRAFT_2026-11-26.md`.
-- Source: 00_AI System/Team/BOARD.md, line 63
+- Source: 00_AI System/Team/BOARD.md, line 55
 
 <a id="task-review-jeep-expedition-22-m03-scorm-v0-5-design-layout"></a>
 ## Review Jeep Expedition #22 M03 SCORM v0.5 design/layout
@@ -1609,7 +1609,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Done
 - Updated: 2026-11-30
 - Waiting on: M03–M06 and M08–M10 v0.3 are MINOR: suitable without crop edits, with module-specific adjacent caption caveats. M07 v0.3 is REDO because green floor route suggests unverified line tracking and no rescue target. Replacement M07 v0.4 is full-size inspected, 960&#215;720, product-aligned and clear as a tabletop simulated rescue; MINOR pending the adjacent caption “Simulated rescue challenge with a mock shelter and neutral supply marker; not real-world emergency response.” Separately inspected exact packaged M03 quality-86 derivative against preserved source: 960&#215;720, no visible degradation, PASS; SHA-256 2B7EA923F8C1E473861AE0D2B38E996CA026479866642BA053A49C0545DE1185. Existing M03 caption caveat is present. Exact packaged M04 quality-86 derivative also full-size compared to its reviewed source: same 960&#215;720 framing, no material visible degradation or artifact, PASS; SHA-256 83237DD036CCBF13AB892E2AC2B506329B730EB42ED16818E7F3F80E92F744DC. Exact M05–M10 compressed derivatives independently inspected full-size at 960&#215;720: all PASS, with no material clarity loss, artifacts or framing changes; exact derivative hashes are in the monthly Studio Director log. No image or Moodle edits.
-- Source: 00_AI System/Team/BOARD.md, line 46
+- Source: 00_AI System/Team/BOARD.md, line 93
 
 <a id="task-review-jeep-expedition-scorm-v0-2-design-and-layout"></a>
 ## Review Jeep Expedition SCORM v0.2 design and layout
@@ -1619,7 +1619,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Waiting
 - Updated: 2026-11-27
 - Waiting on: Source-level comparison is complete; rendered review of M01–M10 cannot proceed because loopback preview access is blocked and the browser rejects local-file URLs. Need an accessible HTTP(S) preview for all modules, or screenshots at narrow, wide single-column and desktop widths. No package or Moodle changes.
-- Source: 00_AI System/Team/BOARD.md, line 52
+- Source: 00_AI System/Team/BOARD.md, line 46
 
 <a id="task-review-jeep-expedition-scorm-v0-3-m03-m10-images"></a>
 ## Review Jeep Expedition SCORM v0.3 M03-M10 images
@@ -1679,7 +1679,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Done
 - Updated: 2026-12-02
 - Waiting on: Re-reviewed app-icon-v2-192.png and app-icon-v2-512.png; both submitted SHA-256 values match. Both pass the exact seven-colour palette check; the 192 px icon remains legible and all 512 px non-background pixels lie within the centred 40%-radius maskable safe circle. Findings sent to Mission HQ Alpha. No asset edits.
-- Source: 00_AI System/Team/BOARD.md, line 13
+- Source: 00_AI System/Team/BOARD.md, line 90
 
 <a id="task-review-new-stemlab-brand-identity-when-complete"></a>
 ## Review new STEMLab brand identity when complete
@@ -1759,7 +1759,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Done
 - Updated: 2026-11-30
 - Waiting on: Source/layout PASS: exact supplied ZIP SHA-256 769be8d96155e734b72e68dc9aa806bc5b3ecc8969c7c960557ed388ba7b415a (343,936 bytes, 9 entries) verified myself against the live file. 9/9 source parity, CRC clean on all 9 entries, manifest well-formed, SCORM 1.2 ID stemlab.roboticsengineers.m01.v02 launches index.html, all 8 references resolve; JS syntax-clean. No stray assets/ directory entry, confirming the v0.1-&gt;v0.2 packaging fix. Against SCORM_Visual_System_v1.0_Approved_2026-11-30.md: final .action cascade rule is Red #E41D32 (this package does not have the Navy-wins defect found across the other 14 M1 packages this pass); final card-edge rule is a fine 1px #E8E1D6 neutral border, not 2px Ink; Fredoka @font-face is registered against the bundled assets/Fredoka-Variable.ttf; cover.jpg is 1280x720 and renders at its own ratio (object-fit:contain, no forced crop); responsive stacking at 820/680/360px is present; Back/Continue moves keyboard focus to the new h1/h2. No remaining source/layout fixes. Rendered-browser review not possible from this environment, same as every other review this pass. Studio Director&#39;s cover-derivative inspection is separate and still open; do not infer its result from this row. No package or Moodle changes. [task reference omitted]
-- Source: 00_AI System/Team/BOARD.md, line 98
+- Source: 00_AI System/Team/BOARD.md, line 103
 
 <a id="task-review-robotstorm-21-m1-scorm-v0-9-design-layout"></a>
 ## Review RobotStorm #21 M1 SCORM v0.9 design/layout
@@ -1809,7 +1809,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Waiting
 - Updated: 2026-11-27
 - Waiting on: v0.5 source/layout PASS and package parity/manifest checks pass. Moodle activity 1559 is hidden and accessible; read-only report confirms one incomplete 0% attempt. I did not launch or resume the SCORM because that could update attempt tracking, so rendered hierarchy, focus, cover framing and narrow layout are not visually verified. To close the rendered gate, provide screenshots of the existing player at desktop and 375 px, or authorize a preview launch that may update the Moodle attempt. No package/Moodle changes. [task reference omitted]
-- Source: 00_AI System/Team/BOARD.md, line 51
+- Source: 00_AI System/Team/BOARD.md, line 45
 
 <a id="task-review-scratch-creative-coding-7-m1-scorm-v0-10-design-layout"></a>
 ## Review Scratch Creative Coding #7 M1 SCORM v0.10 design/layout
@@ -1859,7 +1859,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Waiting
 - Updated: 2026-11-30
 - Waiting on: Re-review of exact #2–13, #21 and #22 packages: all ZIP/source hashes match, all 14 SCORM 1.2 manifests launch index.html and all resource references resolve. Remaining visual mismatch: the final `.action` override sets Navy fill in all 14. #12 also has 2 px Ink borders on `.scenario` and `.reflect`. #22 has 4 px Ink borders and hard offset shadow on generated `.nav button`, plus 3 px `.assessment-chip` and 4 px `.reflection` borders. Heading focus on navigation is absent in #2, #3, #5, #6, #8, #9, #11, #12, #13 and #21; present in #4, #7, #10 and #22. Mobile rules and contain image framing are present in source. No rendered review, package edits or Moodle changes. [task reference omitted]
-- Source: 00_AI System/Team/BOARD.md, line 28
+- Source: 00_AI System/Team/BOARD.md, line 26
 
 <a id="task-review-smart-home-technology-3-m1-scorm-v0-6-design-layout"></a>
 ## Review Smart Home Technology #3 M1 SCORM v0.6 design/layout
@@ -1979,7 +1979,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Waiting
 - Updated: 2026-12-02
 - Waiting on: Source review sent to Nia: WeeeCode may be described as visual block coding; exact in-room kit inventory, interface version and power-on diagnostic need Trainer verification. Official product specifications conflict on form and component counts, and the official full manual link was inaccessible. Awaiting Nia’s local-guide comparison. [task reference omitted] blocked by daily MCP limit.
-- Source: 00_AI System/Team/BOARD.md, line 10
+- Source: 00_AI System/Team/BOARD.md, line 9
 
 <a id="task-review-weeemake-multi-build-lab-2-m01-scorm-v1-0-source-layout"></a>
 ## Review Weeemake Multi-Build Lab #2 M01 SCORM v1.0 source/layout
@@ -1989,7 +1989,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Done
 - Updated: 2026-12-02
 - Waiting on: Exact ZIP SHA-256 7B3ECEF16C65BEB0EE3F8664F6E4730C784E173758173633FBA85D461ADBBB13 verified; all 11 archive/source files match, ZIP test is clean, SCORM 1.2 manifest launches index.html and references resolve. Prior REDO resolved: the associated mission checklist label now provides at least a 48 px hit area. Approved source/layout PASS. Supplied rendered measurements not independently inspected. No package/Moodle changes.
-- Source: 00_AI System/Team/BOARD.md, line 33
+- Source: 00_AI System/Team/BOARD.md, line 91
 
 <a id="task-review-weeemake-multi-build-lab-2-m1-scorm-v0-8-design-layout"></a>
 ## Review Weeemake Multi-Build Lab #2 M1 SCORM v0.8 design/layout
@@ -2089,7 +2089,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Waiting
 - Updated: 2026-11-30
 - Waiting on: Existing Development Team chat renamed Alpha; Beta and Delta prompt-based sessions created; PO, PM, Lead Integrator, QA Reviewer, Backend and Frontend notified. Beta and Delta stopped before edits: the selected parent workspace is on master with no commits available and untracked project files; README points to a separate maintained checkout. No source or runtime changes. PO/PM to map active tasks and provide a verified task-owned checkout. Security Team remains deferred until current sections and Part 5 are complete; standard security gates continue.
-- Source: 00_AI System/Team/BOARD.md, line 96
+- Source: 00_AI System/Team/BOARD.md, line 82
 
 <a id="task-share-approved-ai-smart-systems-17-scorm-imagery-references-with-platforms-admin"></a>
 ## Share approved AI Smart Systems #17 SCORM imagery references with Platforms Admin
@@ -2109,7 +2109,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Not started
 - Updated: 2026-11-17
 - Waiting on: Copy it into the STEMLab folder so it is not lost in the personal project
-- Source: 00_AI System/Team/BOARD.md, line 81
+- Source: 00_AI System/Team/BOARD.md, line 72
 
 <a id="task-tygervalley-year-3-python-curriculum-plan-for-2027"></a>
 ## Tygervalley Year 3 Python curriculum plan for 2027
@@ -2119,7 +2119,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Done
 - Updated: 2026-11-27
 - Waiting on: Completed visual revision v0.4 DOCX/PDF: Fredoka headings, Inter body, natural-ratio logo and rule clearance. Preserved 36 beginner modules for ages 8–16, confirmed Tue/Thu 15:30–17:00, Thonny, planned custom SCORM companion, Lost Robot Rescue capstone, rubric and Trainer-issued in-house certificate rules. Gate: 0 FAIL/0 WARN; PDF 6 pages, all pages visually inspected, no clipping/replacement glyphs. v0.3 archived. No MindSmith changes. [task reference omitted].
-- Source: 00_AI System/Team/BOARD.md, line 88
+- Source: 00_AI System/Team/BOARD.md, line 99
 
 <a id="task-unblock-mission-hq-qa-step0-001-local-fix"></a>
 ## Unblock Mission HQ QA-STEP0-001 local fix
@@ -2129,7 +2129,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: In progress
 - Updated: 2026-11-25
 - Waiting on: PM verified the no-ref pack/index hashes; Development&#39;s import command reported exact base `fa68ef213d17d2b37d14e05ce47001a49f6a9fc7` on a clean task branch before edits. PM now reports uncommitted changes across QA-STEP0-001/-002/-003 and Section E, outside the task scope. Static assertions and Node syntax/diff checks were reported passed; `npm run build` exited 1, reason not yet reported. Development&#39;s later status command could not start at the temporary checkout path (OS error 267), so current status is not independently verified. CoS ordered pause/preserve and requested exact path/status plus a no-loss separation plan. No merge/push/main, runtime, data, credentials or QA.
-- Source: 00_AI System/Team/BOARD.md, line 64
+- Source: 00_AI System/Team/BOARD.md, line 56
 
 <a id="task-upload-coding-inventors-19-m01-scorm-v0-8-hidden-review-copy"></a>
 ## Upload Coding Inventors #19 M01 SCORM v0.8 hidden review copy
@@ -2189,7 +2189,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Done
 - Updated: 2026-12-03
 - Waiting on: No session on 3 Dec, per Khanyiso; calendar instance cancelled. No deck needed. [task reference omitted].
-- Source: 00_AI System/Team/BOARD.md, line 9
+- Source: 00_AI System/Team/BOARD.md, line 89
 
 <a id="task-verify-khanyiso-s-manager-role-across-22-bootcamp-courses"></a>
 ## Verify Khanyiso&#39;s manager role across 22 bootcamp courses
@@ -2209,7 +2209,7 @@ Snapshot generated 2026-12-08 12:05 from the read-only Team Board. Recent comple
 - Status: Waiting
 - Updated: 2026-12-08
 - Waiting on: Five wrong codes returned 400 and the reset code was removed after attempt five; no password changed. Temporary SMTP is disabled again. The fix remains on codex/section-h-closeout-alpha, unmerged and unreleased. Services last responded on 8 Dec at 11:31 SAST: frontend 5173, PocketBase 8091 and Mailpit 1025/8025. Await Khanyiso merge/release direction.
-- Source: 00_AI System/Team/BOARD.md, line 101
+- Source: 00_AI System/Team/BOARD.md, line 86
 
 <a id="task-write-m02-m10-learner-content-for-the-15-bootcamps-missing-modules"></a>
 ## Write M02-M10 learner content for the 15 bootcamps missing modules

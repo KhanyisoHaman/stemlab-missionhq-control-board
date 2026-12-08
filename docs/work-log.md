@@ -1,6 +1,6 @@
 # Team work log snapshot
 
-Generated 2026-12-08 12:05 from the read-only monthly Team logs. This is dated activity history; current status is shown only when recorded on the Team Board.
+Generated 2026-12-08 12:09 from the read-only monthly Team logs. This is dated activity history; current status is shown only when recorded on the Team Board.
 
 <a id="entry-2026-11-16-4-transcribe-parent-note-l-m-grade-3-and-email-wayne-lisa-and-jody"></a>
 ## Transcribe parent note (L.M., Grade 3) and email Wayne, Lisa and Jody
@@ -6819,3 +6819,25 @@ Generated 2026-12-08 12:05 from the read-only monthly Team logs. This is dated a
 - Evidence reference: pb_hooks/password_reset.pb.js; logs/DEV_LOG_codex_section-h-forgot-password-otp.md
 - Waiting on: Khanyiso: decide merge/release direction
 - Original source: 00_AI System/Team/Log/2026-12.md, line 133
+
+<a id="entry-2026-12-04-133-12-00-15-00-and-16-30-checks-and-friday-board-tidy"></a>
+## 12:00, 15:00 and 16:30 checks and Friday Board tidy
+
+- Date and time: 2026-12-04 16:36-16:37 SAST
+- Role: Chief of Staff (Chris, checks thread)
+- Programme: STEMLab Ops
+- Logged outcome: Did not run: laptop offline from about 13:42 SAST (also all Mon 7 Dec checks and Tue 10:00). No reads or changes.
+- Evidence reference: None
+- Waiting on: Chris to run the tidy when the laptop is back
+- Original source: 00_AI System/Team/Log/2026-12.md, line 134
+
+<a id="entry-2026-12-08-134-12-00-check-and-late-friday-board-tidy"></a>
+## 12:00 check and late Friday Board tidy
+
+- Date and time: 2026-12-08 12:06-12:15 SAST
+- Role: Chief of Staff (Chris, checks thread)
+- Programme: STEMLab Ops
+- Logged outcome: Laptop back. Only new work since 4 Dec: Alpha Section H reset-limit test (unmerged). Moved 15 Done rows from Open to Done this month; flagged stale CoS, Brand and Mission HQ PM rows.
+- Evidence reference: 00_AI System/Team/BOARD.md
+- Waiting on: HoE, Platforms Admin, Gamma; Peter on stale Mission HQ rows
+- Original source: 00_AI System/Team/Log/2026-12.md, line 135

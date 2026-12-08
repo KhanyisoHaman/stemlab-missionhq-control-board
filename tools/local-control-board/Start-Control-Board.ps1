@@ -304,9 +304,13 @@ if ($TeamBoardPath) {
     $teamRowsIncluded = 0
     $cutoff = (Get-Date).Date.AddDays(-14)
     $localTeamUri = ([System.Uri]$teamBoardFullPath).AbsoluteUri
-    $boardRepoUrl = (& git -C $boardRepoRoot remote get-url origin 2>$null | Select-Object -First 1)
+    $boardRepoUrl = (& git -C $boardRepoRoot remote get-url github 2>$null | Select-Object -First 1)
+    if (-not $boardRepoUrl) { $boardRepoUrl = (& git -C $boardRepoRoot remote get-url origin 2>$null | Select-Object -First 1) }
     if ($boardRepoUrl -match '^git@github\.com:(.+)$') { $boardRepoUrl = "https://github.com/$($Matches[1])" }
     $boardRepoUrl = $boardRepoUrl -replace '\.git$', ''
+    if ($ForPages -and $boardRepoUrl -notmatch '^https://github\.com/[^/]+/[^/]+$') {
+        throw 'Pages output requires a GitHub HTTPS URL for the control-board repository.'
+    }
     $boardRepoBranch = (& git -C $boardRepoRoot branch --show-current 2>$null | Select-Object -First 1)
     if (-not $boardRepoBranch) { $boardRepoBranch = 'codex/alpha-local-control-board' }
     for ($i=0; $i -lt $teamBoardLines.Count; $i++) {
