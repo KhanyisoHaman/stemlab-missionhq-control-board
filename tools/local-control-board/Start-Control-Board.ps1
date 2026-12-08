@@ -53,7 +53,7 @@ function ConvertTo-SafeText([string]$Text) {
     $value = $Text -replace '(?i)[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}', '[email omitted]'
     $value = $value -replace '(?i)\bClickUp\s+#?[A-Z0-9]{6,}\b', '[task reference omitted]'
     $value = $value -replace '(?i)https?://(?:app\.)?clickup\.com/t/[A-Z0-9]+', '[task reference omitted]'
-    $value = $value -replace '(?i)\b123nx3kvy[a-z0-9]+\b', '[task reference omitted]'
+    $value = $value -replace '(?i)\b123nx3k[a-z0-9]+\b', '[task reference omitted]'
     $value = $value -replace '(?i)(password|passphrase|secret|token|credential|\.env|\bPIN\b)\s*[:=].*', '$1: [sensitive content omitted]'
     $value = $value -replace '(?i)\b(?:PIN|OTP|one-time code)\s*[:=]?\s*\d{4,}\b', '[sensitive code omitted]'
     $value = $value -replace '(?<!\d)(?:\+?27|0)\s?(?:\d[\s-]?){9}(?!\d)', '[phone omitted]'
@@ -474,6 +474,61 @@ if ($TeamLogDirectory -and (Test-Path -LiteralPath $TeamLogDirectory -PathType C
         })
     }
 }
+
+$normalizedTeamRows = [System.Collections.Generic.List[object]]::new()
+foreach ($group in @($teamBoardRows.ToArray() | Group-Object Slug)) {
+    $rows = @($group.Group)
+    $statuses = @($rows | ForEach-Object { $_.Status } | Select-Object -Unique)
+    $conflict = $statuses.Count -gt 1
+    $lane = if ($conflict) { 'Needs sorting' } else { $rows[0].Lane }
+    $status = if ($conflict) { 'Needs sorting / owner confirmation' } else { $rows[0].Status }
+    $waiting = if ($conflict) {
+        'Conflicting Team Board rows list statuses: ' + ($statuses -join ' / ') + '; owner confirmation required.'
+    } else {
+        (@($rows | ForEach-Object { $_.WaitingOn } | Where-Object { $_ -and $_ -notin @('-', 'None', 'N/A') } | Select-Object -Unique) -join ' / ')
+    }
+    $normalizedTeamRows.Add(@{
+        Title = $rows[0].Title
+        Owner = (@($rows | ForEach-Object { $_.Owner } | Select-Object -Unique) -join ' / ')
+        Session = (@($rows | ForEach-Object { $_.Session } | Select-Object -Unique) -join ' / ')
+        Status = $status
+        Lane = $lane
+        WaitingOn = $waiting
+        Updated = (@($rows | ForEach-Object { $_.Updated } | Select-Object -Unique) -join ' / ')
+        Slug = $group.Name
+        SourceLine = (@($rows | ForEach-Object { $_.SourceLine }) -join ', ')
+    })
+    if ($rows.Count -gt 1) {
+        $cardKey = "TEAM-$($group.Name)"
+        $duplicateCards = @($cards | Where-Object { $_.Key -eq $cardKey })
+        if ($duplicateCards.Count -gt 0) {
+            $entries = @($duplicateCards | ForEach-Object { $_.Entries })
+            foreach ($entry in $entries) { $entry.Lane = $lane }
+            $ownerList = @($rows | ForEach-Object { $_.Owner } | Select-Object -Unique)
+            $sessionList = @($rows | ForEach-Object { $_.Session } | Select-Object -Unique)
+            for ($cardIndex = $cards.Count - 1; $cardIndex -ge 0; $cardIndex--) {
+                if ($cards[$cardIndex].Key -eq $cardKey) { $cards.RemoveAt($cardIndex) }
+            }
+            $cards.Add(@{
+                Key = $cardKey
+                Id = ''
+                Title = $rows[0].Title
+                Lane = $lane
+                SourceStatus = ($statuses -join ' / ')
+                Entries = $entries
+                LatestTicks = (($duplicateCards | ForEach-Object { [long]$_.LatestTicks } | Measure-Object -Maximum).Maximum)
+                Assignee = ($ownerList -join ' / ')
+                Session = ($sessionList -join ' / ')
+                Category = Get-CategoryForTitle $rows[0].Title
+                Tags = @(Get-TagsForTitle $rows[0].Title)
+                PercentComplete = $null
+                Description = $null
+                WaitingOn = $waiting
+            })
+        }
+    }
+}
+$teamBoardRows = $normalizedTeamRows
 
 foreach ($card in $cards) {
     if ($card.ContainsKey('Category')) { continue }
