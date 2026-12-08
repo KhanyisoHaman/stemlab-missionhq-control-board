@@ -1,4 +1,4 @@
-const CACHE_NAME = "stemlab-missionhq-board-v7";
+const CACHE_NAME = "stemlab-missionhq-board-v8";
 const CORE_ASSETS = ["./index.html","./manifest.webmanifest","./assets/fonts/Fredoka-SemiBold.ttf","./assets/fonts/Inter-Regular.ttf","./assets/fonts/Inter-Medium.ttf","./assets/fonts/Inter-SemiBold.ttf","./assets/app-icon-v3-192.png","./assets/app-icon-v4-512.png","./assets/app-icon-v4-maskable-512.png","./favicon.ico","./backlog.html","./history.html"];
 
 self.addEventListener("install", event => {

@@ -480,7 +480,7 @@ if ($TeamLogDirectory -and (Test-Path -LiteralPath $TeamLogDirectory -PathType C
 }
 
 $normalizedTeamRows = [System.Collections.Generic.List[object]]::new()
-foreach ($group in @($teamBoardRows.ToArray() | Group-Object Slug)) {
+foreach ($group in @($teamBoardRows.ToArray() | Group-Object { $_['Slug'] })) {
     $rows = @($group.Group)
     $statuses = @($rows | ForEach-Object { $_.Status } | Select-Object -Unique)
     $conflict = $statuses.Count -gt 1
